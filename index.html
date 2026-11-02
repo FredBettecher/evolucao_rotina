@@ -2067,7 +2067,11 @@
             </div>
           </div>
           <div class="field">
-              <label><input type="checkbox" name="fezes-catalase" value="Realizado teste de catalase com resultado positivo"> Teste de catalase positivo</label>
+            <label>Teste de Catalase</label>
+            <div class="radio-group">
+              <label><input type="radio" name="fezes-quant" value="Realizado teste de catalase com resultado positivo"> Positivo</label>
+              <label><input type="radio" name="fezes-quant" value="Realizado teste de catalase com resultado negativo"> Negativo</label>
+            </div>
           </div>
         </div>
         <div class="card-title" style="margin-top:16px">Escala de Bristol</div>
@@ -2084,7 +2088,7 @@
           </div>
         </div>
         <div class="grid-2" style="margin-top:12px">
-          <div class="field"><label>Descrição</label><div class="calc-field" id="bristol-descricao">Selecione o tipo de fezes.</div></div>
+          <div class="field"><label>Descrição</label><div class="calc-field" id="bristol-descricao">Selecione o tipo de fezes</div></div>
           <div class="field"><label>Interpretação</label><div class="status-bar" id="bristol-interpretacao" aria-live="polite">—</div></div>
         </div>
       </div>
@@ -4170,6 +4174,15 @@
           </table>
         </div>
       </div>
+
+      <!-- AUFA -->
+      <div class="device-block">
+        <div class="device-header" onclick="toggleDevice(this)">
+          <span>Escala de AUFA</span><span>▾</span>
+        </div>
+        <div class="device-body">
+        </div>
+      </div>
     </div>
 
     <!-- ====== ADICIONAIS ====== -->
@@ -4245,6 +4258,40 @@
 </div>
 
 <script>
+  // Permite desmarcar um rádio ao clicar novamente na opção já selecionada.
+  const radioSelectionState = new WeakMap();
+
+  function atualizarEstadoRadios(grupo) {
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      if (radio.name === grupo.name && radio.form === grupo.form) {
+        radioSelectionState.set(radio, radio.checked);
+      }
+    });
+  }
+
+  document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radioSelectionState.set(radio, radio.checked);
+  });
+
+  document.addEventListener('click', event => {
+    const radio = event.target.closest('input[type="radio"]');
+    if (!radio) return;
+
+    if (radioSelectionState.get(radio) === true) {
+      radio.checked = false;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      atualizarEstadoRadios(radio);
+    }
+  }, true);
+
+  document.addEventListener('change', event => {
+    const radio = event.target;
+    if (radio instanceof HTMLInputElement && radio.type === 'radio') {
+      atualizarEstadoRadios(radio);
+    }
+  });
+
   // ── Navegação ──────────────────────────────────────────────────────────────
   const sections = [
     'identificacao','sinais-vitais','percepcao','cabeca', 'pescoco-torax',
