@@ -3495,12 +3495,458 @@
         </div>
       </div>
 
+      <!-- Morse -->
       <div class="device-block">
         <div class="device-header" onclick="toggleDevice(this)">
           <span>Escala de Morse</span><span>▾</span>
         </div>
         <div class="device-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="morse-quedas">Histórico de quedas</label>
+              <select id="morse-quedas">
+                <option value="">Selecione</option>
+                <option value="0">Não</option>
+                <option value="25">Sim</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="morse-diagnostico">Diagnóstico secundário</label>
+              <select id="morse-diagnostico">
+                <option value="">Selecione</option>
+                <option value="0">Não</option>
+                <option value="15">Sim</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="morse-auxilio">Auxílio para deambular</label>
+              <select id="morse-auxilio">
+                <option value="">Selecione</option>
+                <option value="0">Nenhum, acamado ou auxílio de profissional</option>
+                <option value="15">Muletas, bengala ou andador</option>
+                <option value="30">Apoio em móveis</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="morse-dispositivo">Dispositivo intravenoso</label>
+              <select id="morse-dispositivo">
+                <option value="">Selecione</option>
+                <option value="0">Não</option>
+                <option value="20">Sim</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="morse-marcha">Marcha</label>
+              <select id="morse-marcha">
+                <option value="">Selecione</option>
+                <option value="0">Normal, acamado ou imobilizado</option>
+                <option value="10">Fraca ou comprometida</option>
+                <option value="20">Cambaleante</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="morse-mental">Estado mental</label>
+              <select id="morse-mental">
+                <option value="">Selecione</option>
+                <option value="0">Orientado quanto às próprias capacidades</option>
+                <option value="15">Superestima capacidade ou esquece limitações</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:16px">
+            <div class="field">
+              <label>Pontuação Morse</label>
+              <div class="calc-field" id="morse-total">—</div>
+            </div>
+            <div class="field">
+              <label>Classificação</label>
+              <div class="status-bar" id="morse-classificacao" aria-live="polite">Preencha os seis critérios.</div>
+            </div>
+          </div>
+          <table class="scale-table" style="margin-top:16px; display: none;">
+            <thead><tr><th>Classificação</th><th>Pontuação</th></tr></thead><tbody>
+            <tr id="morse-faixa-baixo"><td>Baixo risco</td><td>0–24 pontos</td></tr>
+            <tr id="morse-faixa-moderado"><td>Risco moderado</td><td>25–44 pontos</td></tr>
+            <tr id="morse-faixa-alto"><td>Alto risco</td><td>≥ 45 pontos</td></tr>
+          </tbody></table>
+        </div>
+      </div>
+
+      <!-- Braden -->
+      <div class="device-block">
+        <div class="device-header" onclick="toggleDevice(this)">
+          <span>Escala de Braden</span><span>▾</span>
+        </div>
+        <div class="device-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="braden-sensorial">Percepção sensorial</label>
+              <select id="braden-sensorial">
+                <option value="">Selecione</option>
+                <option value="1">Totalmente limitado</option>
+                <option value="2">Muito limitado</option>
+                <option value="3">Levemente limitado</option>
+                <option value="4">Nenhuma limitação</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="braden-umidade">Umidade</label>
+              <select id="braden-umidade">
+                <option value="">Selecione</option>
+                <option value="1">Completamente molhado</option>
+                <option value="2">Muito molhado</option>
+                <option value="3">Ocasionalmente molhado</option>
+                <option value="4">Raramente molhado</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="braden-atividade">Atividade</label>
+              <select id="braden-atividade">
+                <option value="">Selecione</option>
+                <option value="1">Acamado</option>
+                <option value="2">Restrita à cadeira</option>
+                <option value="3">Anda ocasionalmente</option>
+                <option value="4">Anda frequentemente</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="braden-mobilidade">Mobilidade</label>
+              <select id="braden-mobilidade">
+                <option value="">Selecione</option>
+                <option value="1">Totalmente limitado</option>
+                <option value="2">Bastante limitado</option>
+                <option value="3">Levemente limitado</option>
+                <option value="4">Sem limitação</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="braden-nutricao">Nutrição</label>
+              <select id="braden-nutricao">
+                <option value="">Selecione</option>
+                <option value="1">Muito pobre</option>
+                <option value="2">Provavelmente inadequada</option>
+                <option value="3">Adequada</option>
+                <option value="4">Excelente</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="braden-friccao">Fricção e cisalhamento</label>
+              <select id="braden-friccao">
+                <option value="">Selecione</option>
+                <option value="1">Problema</option>
+                <option value="2">Potencial problema</option>
+                <option value="3">Nenhum problema</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:16px">
+            <div class="field"><label>Pontuação Braden</label><div class="calc-field" id="braden-total">—</div></div>
+            <div class="field"><label>Classificação</label><div class="status-bar" id="braden-classificacao" aria-live="polite">Preencha os seis critérios.</div></div>
+          </div>
+          <table class="scale-table" style="margin-top:16px; display: none;">
+            <thead><tr><th>Classificação</th><th>Pontuação</th></tr></thead><tbody>
+              <tr id="braden-faixa-sem-risco"><td>Sem risco</td><td>≥ 19 pontos</td></tr>
+              <tr id="braden-faixa-baixo"><td>Risco baixo</td><td>15–18 pontos</td></tr>
+              <tr id="braden-faixa-moderado"><td>Risco moderado</td><td>13–14 pontos</td></tr>
+              <tr id="braden-faixa-alto"><td>Risco alto</td><td>10–12 pontos</td></tr>
+              <tr id="braden-faixa-severo"><td>Risco severo</td><td>≤ 9 pontos</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Waterlow -->
+      <div class="device-block">
+        <div class="device-header" onclick="toggleDevice(this)">
+          <span>Escala de Waterlow</span><span>▾</span>
+        </div>
+        <div class="device-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="waterlow-pele">Tipo de pele</label>
+              <select id="waterlow-pele">
+                <option value="">Selecione</option>
+                <option value="0">Saudável</option>
+                <option value="1">Muito fina, seca, edemaciada ou úmida/pegajosa</option>
+                <option value="2">Descorada</option>
+                <option value="3">Quebradiça / marcada</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waterlow-sexo">Sexo</label>
+              <select id="waterlow-sexo">
+                <option value="">Selecione</option>
+                <option value="1">Masculino</option>
+                <option value="2">Feminino</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waterlow-idade">Idade</label>
+              <select id="waterlow-idade">
+                <option value="">Selecione</option>
+                <option value="1">14–49 anos</option>
+                <option value="2">50–64 anos</option>
+                <option value="3">65–74 anos</option>
+                <option value="4">75–80 anos</option>
+                <option value="5">Acima de 80 anos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waterlow-continencia">Continência</label>
+              <select id="waterlow-continencia">
+                <option value="">Selecione</option>
+                <option value="0">CVD e continente</option>
+                <option value="1">Ocasionalmente incontinente</option>
+                <option value="2">CVD e incontinente fecal</option>
+                <option value="3">Duplamente incontinente</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waterlow-mobilidade">Mobilidade</label>
+              <select id="waterlow-mobilidade">
+                <option value="">Selecione</option>
+                <option value="0">Total</option>
+                <option value="1">Inquieto / agitado</option>
+                <option value="2">Apático</option>
+                <option value="3">Restrito / contido</option>
+                <option value="4">Inerte</option>
+                <option value="5">Depende de cadeira</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waterlow-apetite">Apetite</label>
+              <select id="waterlow-apetite">
+                <option value="">Selecione</option>
+                <option value="0">Normal</option>
+                <option value="1">Pouco</option>
+                <option value="2">Somente líquidos</option>
+                <option value="3">Anorético</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waterlow-medicacao">Medicação em altas doses</label>
+              <select id="waterlow-medicacao">
+                <option value="">Selecione</option>
+                <option value="0">Nenhuma</option>
+                <option value="4">Esteroides, citotóxicos ou anti-inflamatórios</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="waterlow-imc">Categoria de IMC</label>
+              <select id="waterlow-imc">
+                <option value="">Selecione</option>
+                <option value="0">Média (20–24,9)</option>
+                <option value="1">Acima da média (25–29,9)</option>
+                <option value="2">Obeso (≥ 30)</option>
+                <option value="3">Abaixo da média (&lt; 20)</option>
+              </select>
+            </div>
+          </div>
+
+          <br>
+          <div class="card-title">
+            Riscos especiais
+            <p style="font-size:11px;color:var(--text-muted);">
+              (Seleção Múltipla)
+            </p>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label>Subnutrição do tecido celular</label>
+              <div class="check-group">
+                <label><input type="checkbox" name="waterlow-risco" value="8"><span>Caquexia</span></label>
+                <label><input type="checkbox" name="waterlow-risco" value="5"><span>Insuficiência cardíaca</span></label>
+                <label><input type="checkbox" name="waterlow-risco" value="5"><span>Doença vascular periférica</span></label>
+                <label><input type="checkbox" name="waterlow-risco" value="2"><span>Anemia</span></label>
+                <label><input type="checkbox" name="waterlow-risco" value="1"><span>Fumante</span></label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Deficiência neurológica</label>
+              <div class="check-group">
+                <label><input type="checkbox" name="waterlow-risco" value="4"><span>Diabetes</span></label>
+                <label><input type="checkbox" name="waterlow-risco" value="6"><span>Paraplegia motora ou sensitiva</span></label>
+              </div>
+            </div>
+            <div class="field"><label>Cirurgia de grande porte / trauma</label>
+              <div class="check-group">
+                <label><input type="checkbox" name="waterlow-risco" value="5"><span>Abaixo da medula lombar</span></label>
+                <label><input type="checkbox" name="waterlow-risco" value="5"><span>Acima de 2 horas</span></label>
+              </div>
+            </div>
+          </div>
           
+          <br>
+          <div class="grid-2">
+            <div class="field"><label>Pontuação Waterlow</label><div class="calc-field" id="waterlow-total">—</div></div>
+            <div class="field"><label>Classificação</label><div class="status-bar" id="waterlow-classificacao" aria-live="polite">Preencha os oito critérios obrigatórios.</div></div>
+          </div>
+          <table class="scale-table" style="margin-top:16px; display: none;">
+            <thead><tr><th>Classificação</th><th>Pontuação</th></tr></thead><tbody>
+              <tr id="waterlow-faixa-sem-risco"><td>Sem risco</td><td>≤ 9 pontos</td></tr>
+              <tr id="waterlow-faixa-em-risco"><td>Em risco</td><td>10–14 pontos</td></tr>
+              <tr id="waterlow-faixa-alto"><td>Alto risco</td><td>15–19 pontos</td></tr>
+              <tr id="waterlow-faixa-altissimo"><td>Altíssimo risco</td><td>≥ 20 pontos</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- PAINAD -->
+        <div class="device-block">
+          <div class="device-header" onclick="toggleDevice(this)">
+            <span>Escala de PAINAD</span><span>▾</span>
+          </div>
+          <div class="device-body">
+          </div>
+        </div>
+      </div>
+
+      <!-- ASA -->
+      <div class="device-block">
+        <div class="device-header" onclick="toggleDevice(this)">
+          <span>Escala de ASA</span><span>▾</span>
+        </div>
+        <div class="device-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="asa-classe">Classificação do estado físico</label>
+              <select id="asa-classe">
+                <option value="">Selecione a classe ASA</option>
+                <option value="I">ASA I — Paciente saudável e hígido</option>
+                <option value="II">ASA II — Doença sistêmica leve ou moderada, controlada (ex.: HAS ou DM controlada)</option>
+                <option value="III">ASA III — Doença sistêmica grave que limita as atividades, mas não é incapacitante (ex.: DM grave ou DPOC)</option>
+                <option value="IV">ASA IV — Doença sistêmica grave que representa ameaça constante à vida (ex.: DRC grave ou ICC grave)</option>
+                <option value="V">ASA V — Paciente grave, com pouca expectativa de sobrevivência sem a cirurgia</option>
+                <option value="VI">ASA VI — Morte cerebral declarada para doação de órgãos</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Cirurgia de emergência</label>
+              <div class="check-group">
+                <label><input type="checkbox" id="asa-emergencia"><span>Marcar modificador E</span></label>
+              </div>
+            </div>
+          </div>
+          <div class="grid-2" style="margin-top:16px">
+            <div class="field"><label>Classificação ASA</label><div class="calc-field" id="asa-resultado">—</div></div>
+            <div class="field"><label>Descrição</label><div class="status-bar" id="asa-descricao" aria-live="polite">Selecione a classe ASA.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ELPO -->
+       <div class="device-block">
+        <div class="device-header" onclick="toggleDevice(this)">
+          <span>Escala de ELPO</span><span>▾</span>
+        </div>
+        <div class="device-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="elpo-posicao">Posição cirúrgica</label>
+              <select id="elpo-posicao">
+                <option value="">Selecione</option>
+                <option value="5">Litotômica</option>
+                <option value="4">Prona</option>
+                <option value="3">Trendelenburg</option>
+                <option value="2">Lateral</option>
+                <option value="1">Supina</option>
+              </select>
+          </div>
+            <div class="field">
+              <label for="elpo-tempo">Tempo de cirurgia</label>
+              <select id="elpo-tempo">
+                <option value="">Selecione</option>
+                <option value="5">Mais de 6 horas</option>
+                <option value="4">4 a 6 horas</option>
+                <option value="3">2 a 4 horas</option>
+                <option value="2">1 a 2 horas</option>
+                <option value="1">Menos de 1 hora</option>
+              </select>
+          </div>
+            <div class="field">
+              <label for="elpo-anestesia">Tipo de anestesia</label>
+              <select id="elpo-anestesia">
+                <option value="">Selecione</option>
+                <option value="5">Geral + regional</option>
+                <option value="4">Geral</option>
+                <option value="3">Regional</option>
+                <option value="2">Sedação</option>
+                <option value="1">Local</option>
+              </select>
+          </div>
+            <div class="field">
+              <label for="elpo-superficie">Superfície de suporte</label>
+              <select id="elpo-superficie">
+                <option value="">Selecione</option>
+                <option value="5">Sem superfície de suporte ou suporte rígido sem acolchoamento ou perneiras estreitas</option>
+                <option value="4">Colchão de espuma + coxins de campos de algodão</option>
+                <option value="3">Colchão + coxins de espuma</option>
+                <option value="2">Colchão de espuma + coxins de viscoelástico</option>
+                <option value="1">Colchão + coxins de viscoelástico</option>
+              </select>
+          </div>
+            <div class="field">
+              <label for="elpo-membros">Posição dos membros</label>
+              <select id="elpo-membros">
+                <option value="">Selecione</option>
+                <option value="5">Joelhos elevados &gt; 90°, abertura de MMII &gt; 90° ou abertura de MMSS &gt; 90°</option>
+                <option value="4">Joelhos elevados &gt; 90° ou abertura de MMII &gt; 90°</option>
+                <option value="3">Joelhos elevados &lt; 90°, abertura de MMII &lt; 90° ou pescoço sem alinhamento mento-esternal</option>
+                <option value="2">MMSS &lt; 90°</option>
+                <option value="1">Posição anatômica</option>
+              </select>
+          </div>
+            <div class="field">
+              <label for="elpo-comorbidade">Comorbidade</label>
+              <select id="elpo-comorbidade">
+                <option value="">Selecione</option>
+                <option value="5">LPP, trombose ou neuropatia</option>
+                <option value="4">Desnutrição ou obesidade</option>
+                <option value="3">DM</option>
+                <option value="2">Doença vascular</option>
+                <option value="1">Sem comorbidade</option>
+              </select>
+          </div>
+            <div class="field">
+              <label for="elpo-idade">Idade</label>
+              <select id="elpo-idade">
+                <option value="">Selecione</option>
+                <option value="5">Acima de 80 anos</option>
+                <option value="4">70–79 anos</option>
+                <option value="3">60–69 anos</option>
+                <option value="2">40–59 anos</option>
+                <option value="1">18–39 anos</option>
+              </select>
+          </div>
+          </div>
+          <div class="grid-2" style="display:none;">
+            <div class="field">
+              <label>Pontuação ELPO</label>
+              <div class="calc-field" id="elpo-total">—</div>
+            </div>
+            <div class="field">
+              <label>Classificação</label>
+              <div class="status-bar" id="elpo-classificacao" aria-live="polite">Preencha os sete critérios.</div>
+            </div>
+          </div>
+          <table class="scale-table" style="display: none;">
+            <thead>
+              <tr>
+                <th>Classificação</th>
+                <th>Pontuação</th>
+              </tr>
+            </thead>
+            <tbody>
+            <tr id="elpo-faixa-baixo">
+              <td>Baixo risco</td>
+              <td>7–19 pontos</td>
+            </tr>
+            <tr id="elpo-faixa-alto">
+              <td>Alto risco</td>
+              <td>20–35 pontos</td>
+            </tr>
+          </tbody>
+        </table>
         </div>
       </div>
     </div>
@@ -3685,6 +4131,21 @@
       else if (imc < 40) cls = 'Obesidade grau II';
       else cls = 'Obesidade grau III';
       document.getElementById('imc-class').textContent = cls;
+
+      // Waterlow
+      const imcWaterlow = document.getElementById('waterlow-imc');
+      if (imc < 20) {
+        imcWaterlow.value = 3
+      }
+      else if (imc >= 20 && imc <= 24.9) {
+        imcWaterlow.value = 0
+      }
+      else if (imc >= 25 && imc <= 29.9) {
+        imcWaterlow.value = 1
+      }
+      else if (imc >= 30) {
+        imcWaterlow.value = 2
+      }
     }
 
     // Harris-Benedict
@@ -4085,6 +4546,185 @@
       document.getElementById('bps-total').textContent = (e + m + v) + ' pts';
     });
   });
+
+  // ── Escala de Morse ───────────────────────────────────────────────────────────
+  function calcMorse() {
+    const ids = ['morse-quedas','morse-diagnostico','morse-auxilio','morse-dispositivo','morse-marcha','morse-mental'];
+    const respostas = ids.map(id => document.getElementById(id).value);
+    const totalEl = document.getElementById('morse-total');
+    const classificacaoEl = document.getElementById('morse-classificacao');
+    const faixas = ['morse-faixa-baixo','morse-faixa-moderado','morse-faixa-alto'];
+    faixas.forEach(id => document.getElementById(id).classList.remove('selected'));
+    if (respostas.some(valor => valor === '')) {
+      totalEl.textContent = '—';
+      classificacaoEl.className = 'status-bar';
+      classificacaoEl.textContent = 'Preencha os seis critérios.';
+      return;
+    }
+    const total = respostas.reduce((soma, valor) => soma + Number(valor), 0);
+    const faixa = total >= 45 ? 2 : total >= 25 ? 1 : 0;
+    const nomes = ['Baixo risco','Risco moderado','Alto risco'];
+    totalEl.textContent = total + ' pontos';
+    classificacaoEl.className = 'status-bar' + (faixa === 2 ? ' warn' : '');
+    classificacaoEl.textContent = nomes[faixa];
+    document.getElementById(faixas[faixa]).classList.add('selected');
+  }
+  ['morse-quedas','morse-diagnostico','morse-auxilio','morse-dispositivo','morse-marcha','morse-mental']
+    .forEach(id => document.getElementById(id).addEventListener('change', calcMorse));
+
+  // ── Escala de Braden ──────────────────────────────────────────────────────────
+  function calcBraden() {
+    const ids = ['braden-sensorial','braden-umidade','braden-atividade','braden-mobilidade','braden-nutricao','braden-friccao'];
+    const respostas = ids.map(id => document.getElementById(id).value);
+    const totalEl = document.getElementById('braden-total');
+    const classificacaoEl = document.getElementById('braden-classificacao');
+    const faixas = ['braden-faixa-sem-risco','braden-faixa-baixo','braden-faixa-moderado','braden-faixa-alto','braden-faixa-severo'];
+    faixas.forEach(id => document.getElementById(id).classList.remove('selected'));
+
+    const faltam = respostas.filter(valor => valor === '').length;
+    if (faltam > 0) {
+      totalEl.textContent = '—';
+      classificacaoEl.className = 'status-bar';
+      classificacaoEl.textContent = faltam === 6 ? 'Preencha os seis critérios.' : 'Faltam ' + faltam + ' de 6 critérios.';
+      return;
+    }
+
+    const total = respostas.reduce((soma, valor) => soma + Number(valor), 0);
+    const faixa = total >= 19 ? 0 : total >= 15 ? 1 : total >= 13 ? 2 : total >= 10 ? 3 : 4;
+    const nomes = ['Sem risco','Risco baixo','Risco moderado','Risco alto','Risco severo'];
+
+    totalEl.textContent = total + ' pontos';
+    classificacaoEl.className = 'status-bar' + (faixa >= 3 ? ' warn' : '');
+    classificacaoEl.textContent = nomes[faixa];
+    document.getElementById(faixas[faixa]).classList.add('selected');
+  }
+
+  ['braden-sensorial','braden-umidade','braden-atividade','braden-mobilidade','braden-nutricao','braden-friccao']
+    .forEach(id => document.getElementById(id).addEventListener('change', calcBraden));
+
+  // ── Escala de Waterlow ─────────────────────────────────────────────────────────
+  const waterlowCampos = ['waterlow-imc','waterlow-pele','waterlow-sexo','waterlow-idade','waterlow-continencia','waterlow-mobilidade','waterlow-apetite','waterlow-medicacao'];
+  const waterlowFaixas = ['waterlow-faixa-sem-risco','waterlow-faixa-em-risco','waterlow-faixa-alto','waterlow-faixa-altissimo'];
+  
+  const sexo = document.getElementById('sexo');
+  const sexoWaterlow = document.getElementById('waterlow-sexo');
+  sexo.addEventListener('change', function() {
+    if (sexo.value === "Masculino") {
+      sexoWaterlow.value = 1
+    }
+    else if (sexo.value === "Feminino") {
+       sexoWaterlow.value = 2
+    }
+  });
+
+  const idade = document.getElementById('idade');
+  const idadeWaterlow = document.getElementById('waterlow-idade');
+  idade.addEventListener('change', function() {
+    if (idade.value >= 14 && idade.value <= 49) {
+      idadeWaterlow.value = 1
+    }
+    else if (idade.value >= 50 && idade.value <= 64) {
+      idadeWaterlow.value = 2
+    }
+    else if (idade.value >= 65 && idade.value <= 74) {
+      idadeWaterlow.value = 3
+    }
+    else if (idade.value >= 75 && idade.value <= 80) {
+      idadeWaterlow.value = 4
+    }
+    else if (idade.value > 80) {
+      idadeWaterlow.value = 5
+    }
+  });
+
+  function calcWaterlow() {
+    const obrigatorios = waterlowCampos.map(id => document.getElementById(id).value);
+    const totalEl = document.getElementById('waterlow-total');
+    const classificacaoEl = document.getElementById('waterlow-classificacao');
+    waterlowFaixas.forEach(id => document.getElementById(id).classList.remove('selected'));
+
+    const faltam = obrigatorios.filter(valor => valor === '').length;
+    if (faltam > 0) {
+      totalEl.textContent = '—';
+      classificacaoEl.className = 'status-bar';
+      classificacaoEl.textContent = faltam === waterlowCampos.length ? 'Preencha os oito critérios obrigatórios.' : 'Faltam ' + faltam + ' de 8 critérios obrigatórios.';
+      return;
+    }
+
+    const somaObrigatoria = obrigatorios.reduce((soma, valor) => soma + Number(valor), 0);
+    const somaRiscos = [...document.querySelectorAll('input[name="waterlow-risco"]:checked')]
+      .reduce((soma, item) => soma + Number(item.value), 0);
+    const total = somaObrigatoria + somaRiscos;
+    const faixa = total >= 20 ? 3 : total >= 15 ? 2 : total >= 10 ? 1 : 0;
+    const nomes = ['Sem risco','Em risco','Alto risco','Altíssimo risco'];
+
+    totalEl.textContent = total + ' pontos';
+    classificacaoEl.className = 'status-bar' + (faixa >= 2 ? ' warn' : '');
+    classificacaoEl.textContent = nomes[faixa];
+    document.getElementById(waterlowFaixas[faixa]).classList.add('selected');
+  }
+
+  waterlowCampos.forEach(id => document.getElementById(id).addEventListener('change', calcWaterlow));
+  document.querySelectorAll('input[name="waterlow-risco"]').forEach(item => item.addEventListener('change', calcWaterlow));
+
+  // ── Escala de ASA ─────────────────────────────────────────────────────────────
+  const asaDescricoes = {
+    I: 'Paciente saudável e hígido.',
+    II: 'Doença sistêmica leve ou moderada, controlada (ex.: HAS ou DM controlada).',
+    III: 'Doença sistêmica grave que limita as atividades, mas não é incapacitante (ex.: DM grave ou DPOC).',
+    IV: 'Doença sistêmica grave que representa ameaça constante à vida (ex.: DRC grave ou ICC grave).',
+    V: 'Paciente grave, com pouca expectativa de sobrevivência sem a cirurgia.',
+    VI: 'Morte cerebral declarada para doação de órgãos.'
+  };
+
+  function atualizarASA() {
+    const classe = document.getElementById('asa-classe').value;
+    const emergencia = document.getElementById('asa-emergencia').checked;
+    const resultado = document.getElementById('asa-resultado');
+    const descricao = document.getElementById('asa-descricao');
+
+    if (!classe) {
+      resultado.textContent = '—';
+      descricao.className = 'status-bar';
+      descricao.textContent = 'Selecione a classe ASA.';
+      return;
+    }
+
+    resultado.textContent = 'ASA ' + classe + (emergencia ? '-E' : '');
+    descricao.className = 'status-bar';
+    descricao.textContent = asaDescricoes[classe] + (emergencia ? ' Cirurgia de emergência.' : '');
+  }
+
+  document.getElementById('asa-classe').addEventListener('change', atualizarASA);
+  document.getElementById('asa-emergencia').addEventListener('change', atualizarASA);
+
+  // ── Escala de ELPO ────────────────────────────────────────────────────────────
+  function calcELPO() {
+    const ids = ['elpo-posicao','elpo-tempo','elpo-anestesia','elpo-superficie','elpo-membros','elpo-comorbidade','elpo-idade'];
+    const respostas = ids.map(id => document.getElementById(id).value);
+    const totalEl = document.getElementById('elpo-total');
+    const classificacaoEl = document.getElementById('elpo-classificacao');
+    const faixas = ['elpo-faixa-baixo','elpo-faixa-alto'];
+    faixas.forEach(id => document.getElementById(id).classList.remove('selected'));
+
+    const faltam = respostas.filter(valor => valor === '').length;
+    if (faltam > 0) {
+      totalEl.textContent = '—';
+      classificacaoEl.className = 'status-bar';
+      classificacaoEl.textContent = faltam === ids.length ? 'Preencha os sete critérios.' : 'Faltam ' + faltam + ' de 7 critérios.';
+      return;
+    }
+
+    const total = respostas.reduce((soma, valor) => soma + Number(valor), 0);
+    const altoRisco = total >= 20;
+    totalEl.textContent = total + ' pontos';
+    classificacaoEl.className = 'status-bar' + (altoRisco ? ' warn' : '');
+    classificacaoEl.textContent = altoRisco ? 'Alto risco' : 'Baixo risco';
+    document.getElementById(faixas[altoRisco ? 1 : 0]).classList.add('selected');
+  }
+
+  ['elpo-posicao','elpo-tempo','elpo-anestesia','elpo-superficie','elpo-membros','elpo-comorbidade','elpo-idade']
+    .forEach(id => document.getElementById(id).addEventListener('change', calcELPO));
 
   // ── EVA ────────────────────────────────────────────────────────────────────────────────────────────
   function updateEVA() {
