@@ -2666,8 +2666,12 @@
             <label>Amputação</label>
           </div>
           <div class="field">
-            <label><input type="checkbox" style="margin-top: 16px;" name="lpp-limpeza" value="Sinal de Babinski positivo"> Babinski positivo</label>
-        </div>
+            <label>Sinal de Babinski</label>
+            <div class="radio-group">
+              <label><input type="radio" name="panturrilha" value="Sinal de Babinski positivo"> Positivo</label>
+              <label><input type="radio" name="panturrilha" value="Sinal de Babinski negativo"> Negativo</label>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -3439,9 +3443,12 @@
       <!-- EVA -->
       <div class="device-block">
         <div class="device-header" onclick="toggleDevice(this)">
-          <span>Escala de Dor – EVA</span><span>▾</span>
+          <span>Escala Visual Analógica – EVA</span><span>▾</span>
         </div>
         <div class="device-body">
+          <p style="font-size:11px;color:var(--text-muted); margin-bottom: 16px; margin-top: -10px;">
+            Escala usada para avaliação da intensidade da dor no paciente
+          </p>
           <div class="grid-2">
             <div class="field">
               <label>Pontuação EVA (0–10)</label>
@@ -3467,6 +3474,9 @@
           <span>Escala de Dor Comportamental – BPS</span><span>▾</span>
         </div>
         <div class="device-body">
+          <p style="font-size:11px;color:var(--text-muted); margin-bottom: 16px; margin-top: -10px;">
+            Escala usada para avaliação da intensidade da dor no paciente inconsciênte ou não verbal
+          </p>
           <div class="grid-3">
             <div class="field">
               <label>Expressão Facial</label>
@@ -3522,6 +3532,9 @@
           <span>Escala de Morse</span><span>▾</span>
         </div>
         <div class="device-body">
+          <p style="font-size:11px;color:var(--text-muted); margin-bottom: 16px; margin-top: -10px;">
+            Escala usada para avaliação do risco de queda durante a internação hospitalar
+          </p>
           <div class="grid-2">
             <div class="field">
               <label for="morse-quedas">Histórico de quedas</label>
@@ -3599,6 +3612,9 @@
           <span>Escala de Braden</span><span>▾</span>
         </div>
         <div class="device-body">
+          <p style="font-size:11px;color:var(--text-muted); margin-bottom: 16px; margin-top: -10px;">
+            Escala usada para avaliação do risco de desenvolvimento de lesão por pressão
+          </p>
           <div class="grid-2">
             <div class="field">
               <label for="braden-sensorial">Percepção sensorial</label>
@@ -3682,6 +3698,9 @@
           <span>Escala de Waterlow</span><span>▾</span>
         </div>
         <div class="device-body">
+          <p style="font-size:11px;color:var(--text-muted); margin-bottom: 16px; margin-top: -10px;">
+            Escala usada para avaliação do risco de desenvolvimento de lesão por pressão no paciente de maior complexidade
+          </p>
           <div class="grid-2">
             <div class="field">
               <label for="waterlow-pele">Tipo de pele</label>
@@ -3819,6 +3838,9 @@
           <span>Escala de ASA</span><span>▾</span>
         </div>
         <div class="device-body">
+          <p style="font-size:11px;color:var(--text-muted); margin-bottom: 16px; margin-top: -10px;">
+            Escala usada para avaliação do risco cirúrgico
+          </p>
           <div class="grid-2">
             <div class="field">
               <label for="asa-classe">Classificação do estado físico</label>
@@ -3852,6 +3874,9 @@
           <span>Escala de ELPO</span><span>▾</span>
         </div>
         <div class="device-body">
+          <p style="font-size:11px;color:var(--text-muted); margin-bottom: 16px; margin-top: -10px;">
+            Escala usada para avaliação do risco de desenvolvimento de lesão por pressão em cirurgia
+          </p>
           <div class="grid-2">
             <div class="field">
               <label for="elpo-posicao">Posição cirúrgica</label>
@@ -3968,6 +3993,9 @@
           <span>Escala de PAINAD</span><span>▾</span>
         </div>
         <div class="device-body">
+          <p style="font-size:11px;color:var(--text-muted); margin-bottom: 16px; margin-top: -10px;">
+            Escala usada para avaliação de dor no paciente com demência ou não verbal
+          </p>
           <div class="grid-2">
             <div class="field"><label for="painad-respiracao">Respiração</label><select id="painad-respiracao">
                 <option value="">Selecione</option>
@@ -4043,6 +4071,9 @@
           <span>Escala de Fugulin</span><span>▾</span>
         </div>
         <div class="device-body">
+          <p style="font-size:11px;color:var(--text-muted); margin-bottom: 16px; margin-top: -10px;">
+            Escala usada para avaliação do grau de dependência do paciente à equipe assistencial
+          </p>
           <div class="grid-2">
             <div class="field"><label for="fugulin-mental">Estado mental</label><select id="fugulin-mental">
                 <option value="">Selecione</option>
@@ -4178,12 +4209,93 @@
       <!-- AUFA -->
       <div class="device-block">
         <div class="device-header" onclick="toggleDevice(this)">
-          <span>Escala de AUFA</span><span>▾</span>
+          <span>Escala de Avaliação do Uso de Fraldas e Absorventes – AUFA</span><span>▾</span>
         </div>
         <div class="device-body">
+          <p style="font-size:11px;color:var(--text-muted); margin-bottom: 16px; margin-top: -10px;">
+            Escala usada para avaliação da real necessidade do uso de fraldas e absorventes
+          </p>
+          <div class="grid-2">
+            <div class="field">
+              <label for="aufa-preferencias">Preferências do paciente/cuidador</label>
+              <select id="aufa-preferencias">
+                <option value="">Selecione</option>
+                <option value="1">Dispositivos externos (vaso sanitário, comadre, patinho)</option>
+                <option value="2">Uso de absorventes</option>
+                <option value="3">Uso de fraldas geriátricas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aufa-pele">Condições da pele</label>
+              <select id="aufa-pele">
+                <option value="">Selecione</option>
+                <option value="1">Íntegra</option>
+                <option value="2">Hiperemia em genitália, glúteo, região inguinal e/ou abdômen inferior</option>
+                <option value="3">Lesão ulcerada em genitália, glúteo, região inguinal e/ou abdômen inferior</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="aufa-envelhecimento">Envelhecimento da pele</label>
+              <select id="aufa-envelhecimento">
+                <option value="">Selecione</option>
+                <option value="1">Elasticidade preservada</option>
+                <option value="2">Prova de turgor ≥ 2 e &lt; 5 segundos</option>
+                <option value="3">Prova de turgor ≥ 5 segundos</option>
+              </select></div>
+            <div class="field">
+              <label for="aufa-cognitiva">Capacidade cognitiva</label>
+              <select id="aufa-cognitiva">
+                <option value="">Selecione</option>
+                <option value="1">Preservada</option>
+                <option value="2">Queixa subjetiva de memória</option>
+                <option value="3">Queixa objetiva de memória</option>
+              </select></div>
+            <div class="field"><label for="aufa-motora">Capacidade motora</label><select id="aufa-motora">
+                <option value="">Selecione</option>
+                <option value="1">Independente para atividades de vida diária</option>
+                <option value="2">Parcialmente dependente para atividades de vida diária</option>
+                <option value="3">Dependente para atividades de vida diária</option>
+              </select></div>
+            <div class="field"><label for="aufa-incontinencia">Incontinência</label><select id="aufa-incontinencia">
+                <option value="">Selecione</option>
+                <option value="1">Incontinência ausente</option>
+                <option value="2">Incontinência leve</option>
+                <option value="3">Incontinência moderada a grave</option>
+              </select></div>
+          </div>
+          <div class="grid-2" style="margin-top:16px">
+            <div class="field"><label>Pontuação AUFA</label>
+              <div class="calc-field" id="aufa-total">—</div>
+            </div>
+            <div class="field"><label>Indicação de produto absorvente</label>
+              <div class="status-bar" id="aufa-indicacao" aria-live="polite">Preencha os seis critérios.</div>
+            </div>
+          </div>
+          <table class="scale-table" style="display: none;">
+            <thead>
+              <tr>
+                <th>Pontuação AUFA</th>
+                <th>Indicação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="aufa-faixa-sem-produto">
+                <td>&lt; 11</td>
+                <td>Não indicado uso de produtos absorventes</td>
+              </tr>
+              <tr id="aufa-faixa-absorventes">
+                <td>11–14</td>
+                <td>Indicado uso de absorventes</td>
+              </tr>
+              <tr id="aufa-faixa-fraldas">
+                <td>&gt; 14</td>
+                <td>Indicado o uso de fraldas</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-    </div>
+      </div>
 
     <!-- ====== ADICIONAIS ====== -->
     <div class="form-section" id="sec-adicionais">
@@ -4258,40 +4370,6 @@
 </div>
 
 <script>
-  // Permite desmarcar um rádio ao clicar novamente na opção já selecionada.
-  const radioSelectionState = new WeakMap();
-
-  function atualizarEstadoRadios(grupo) {
-    document.querySelectorAll('input[type="radio"]').forEach(radio => {
-      if (radio.name === grupo.name && radio.form === grupo.form) {
-        radioSelectionState.set(radio, radio.checked);
-      }
-    });
-  }
-
-  document.querySelectorAll('input[type="radio"]').forEach(radio => {
-    radioSelectionState.set(radio, radio.checked);
-  });
-
-  document.addEventListener('click', event => {
-    const radio = event.target.closest('input[type="radio"]');
-    if (!radio) return;
-
-    if (radioSelectionState.get(radio) === true) {
-      radio.checked = false;
-      radio.dispatchEvent(new Event('change', { bubbles: true }));
-    } else {
-      atualizarEstadoRadios(radio);
-    }
-  }, true);
-
-  document.addEventListener('change', event => {
-    const radio = event.target;
-    if (radio instanceof HTMLInputElement && radio.type === 'radio') {
-      atualizarEstadoRadios(radio);
-    }
-  });
-
   // ── Navegação ──────────────────────────────────────────────────────────────
   const sections = [
     'identificacao','sinais-vitais','percepcao','cabeca', 'pescoco-torax',
@@ -4339,6 +4417,40 @@
     body.classList.toggle('open');
     header.querySelector('span:last-child').textContent = body.classList.contains('open') ? '▴' : '▾';
   }
+
+  // ── Desmarcar radios selecionados ──────────────────────────────────────────────────────────
+  const radioSelectionState = new WeakMap();
+
+  function atualizarEstadoRadios(grupo) {
+    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+      if (radio.name === grupo.name && radio.form === grupo.form) {
+        radioSelectionState.set(radio, radio.checked);
+      }
+    });
+  }
+
+  document.querySelectorAll('input[type="radio"]').forEach(radio => {
+    radioSelectionState.set(radio, radio.checked);
+  });
+
+  document.addEventListener('click', event => {
+    const radio = event.target.closest('input[type="radio"]');
+    if (!radio) return;
+
+    if (radioSelectionState.get(radio) === true) {
+      radio.checked = false;
+      radio.dispatchEvent(new Event('change', { bubbles: true }));
+    } else {
+      atualizarEstadoRadios(radio);
+    }
+  }, true);
+
+  document.addEventListener('change', event => {
+    const radio = event.target;
+    if (radio instanceof HTMLInputElement && radio.type === 'radio') {
+      atualizarEstadoRadios(radio);
+    }
+  });
   
   // ── Cálculos ────────────────────────────────────────────────────────────
   function calcPesoPredito() {
@@ -4815,6 +4927,35 @@
     });
   });
 
+  // ── Escala de AUFA ────────────────────────────────────────────────────────────
+  function calcAUFA() {
+    const ids = ['aufa-preferencias','aufa-pele','aufa-envelhecimento','aufa-cognitiva','aufa-motora','aufa-incontinencia'];
+    const respostas = ids.map(id => document.getElementById(id).value);
+    const totalEl = document.getElementById('aufa-total');
+    const indicacaoEl = document.getElementById('aufa-indicacao');
+    const faixas = ['aufa-faixa-sem-produto','aufa-faixa-absorventes','aufa-faixa-fraldas'];
+    faixas.forEach(id => document.getElementById(id).classList.remove('selected'));
+
+    const faltam = respostas.filter(valor => valor === '').length;
+    if (faltam > 0) {
+      totalEl.textContent = '—';
+      indicacaoEl.className = 'status-bar';
+      indicacaoEl.textContent = faltam === ids.length ? 'Preencha os seis critérios.' : 'Faltam ' + faltam + ' de 6 critérios.';
+      return;
+    }
+
+    const total = respostas.reduce((soma, valor) => soma + Number(valor), 0);
+    const faixa = total < 11 ? 0 : total <= 14 ? 1 : total < 17 ? 2 : 3;
+    const nomes = ['Não indicado uso de produtos absorventes','Indicado uso de absorventes','Indicado o uso de fraldas','Indicado o uso de fraldas, com risco de dermatite'];
+    totalEl.textContent = total + ' pontos';
+    indicacaoEl.className = 'status-bar' + (faixa === 2 || faixa === 3 ? ' warn' : '');
+    indicacaoEl.textContent = nomes[faixa];
+    document.getElementById(faixas[faixa]).classList.add('selected');
+  }
+
+  ['aufa-preferencias','aufa-pele','aufa-envelhecimento','aufa-cognitiva','aufa-motora','aufa-incontinencia']
+    .forEach(id => document.getElementById(id).addEventListener('change', calcAUFA));
+
   // ── Escala de Bristol ─────────────────────────────────────────────────────────
   function atualizarBristol() {
     const selecionado = document.querySelector('input[name="bristol-tipo"]:checked');
@@ -4987,6 +5128,25 @@
   document.getElementById('asa-emergencia').addEventListener('change', atualizarASA);
 
   // ── Escala de ELPO ────────────────────────────────────────────────────────────
+  const idadeElpo = document.getElementById('elpo-idade');
+  idade.addEventListener('change', function() {
+    if (idade.value >= 18 && idade.value <= 39) {
+      idadeElpo.value = 1
+    }
+    else if (idade.value >= 40 && idade.value <= 59) {
+      idadeElpo.value = 2
+    }
+    else if (idade.value >= 60 && idade.value <= 69) {
+      idadeElpo.value = 3
+    }
+    else if (idade.value >= 70 && idade.value <= 79) {
+      idadeElpo.value = 4
+    }
+    else if (idade.value >= 80) {
+      idadeElpo.value = 5
+    }
+  });
+
   function calcELPO() {
     const ids = ['elpo-posicao','elpo-tempo','elpo-anestesia','elpo-superficie','elpo-membros','elpo-comorbidade','elpo-idade'];
     const respostas = ids.map(id => document.getElementById(id).value);
