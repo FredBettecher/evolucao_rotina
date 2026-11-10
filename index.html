@@ -78,6 +78,20 @@
   /* ── Layout ── */
   .wrapper { display: flex; gap: 0; min-height: calc(100vh - 78px); }
 
+
+  /* Mapa Anatômico */
+  .stage{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px;position:relative}
+  .stage svg{display:block;width:100%;height:auto;max-height:400px}
+  .contorno{fill:var(--border);pointer-events:none}
+  .regiao{fill:transparent;stroke:none;cursor:pointer;transition:fill .12s}
+  .regiao:hover,.regiao.foco{fill:var(--accent-light)}
+  .regiao.sel{fill:var(--accent);stroke:#fff;stroke-width:2}
+  #tip{position:fixed;pointer-events:none;background:#000;color:#fff;padding:4px 8px;border-radius:4px;font-size:12px;opacity:0;z-index:999}
+  .mapa-lpp-container { grid-column: 1 / -1; margin: auto; }
+  .mapa-lpp { display: block; width: 500px; height: 535px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .mapa-amputacao-container { grid-column: 1 / -1; margin: auto; }
+  .mapa-amputacao { display: block; width: 500px; height: 510px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+
   /* ── Sidebar Nav ── */
   .sidebar {
     width: 230px;
@@ -1191,8 +1205,8 @@
           <div class="field">
             <label>Auscuta Cardíaca</label>
             <div class="radio-group">
+              <label><input type="radio" name="auscuta" value="hipofonéticas"> Hipofonéticas</label>
               <label><input type="radio" name="auscuta" value="normofonéticas"> Normofonéticas</label>
-              <label><input type="radio" name="auscuta" value="abafadas"> Abafadas</label>
               <label><input type="radio" name="auscuta" value="hiperfonéticas"> Hiperfonéticas</label>
             </div>
           </div>
@@ -1276,7 +1290,7 @@
               </div>
             </div>
             <div class="field mc-programado">
-              <label>Programado</label>
+              <label>Programado (bpm)</label>
               <input type="number" id="marcapasso-md" min="0" max="300" placeholder="—">
             </div>
           </div>
@@ -1354,17 +1368,19 @@
         <div class="device-body">
           <div class="grid-2">
             <div class="field">
-              <label>Membro Avaliado</label>
+              <label>Membro Superior Direito</label>
               <div class="radio-group">
-                <label><input type="radio" name="allen-membro" value="MSD"> MSD</label>
-                <label><input type="radio" name="allen-membro" value="MSE"> MSE</label>
+                <label><input type="radio" name="allen-msd" value="negativo em MSD"> Negativo bilateral</label>
+                <label><input type="radio" name="allen-msd" value="positivo em artéria radial direita"> Radial positivo</label>
+                <label><input type="radio" name="allen-msd" value="positivo em artéria ulnar direita"> Ulnar positivo</label>
               </div>
             </div>
             <div class="field">
-              <label>Artéria Avaliada</label>
+              <label>Membro Superior Esquerdo</label>
               <div class="radio-group">
-                <label><input type="radio" name="allen-arteria" value="radial"> Radial</label>
-                <label><input type="radio" name="allen-arteria" value="ulnar"> Ulnar</label>
+                <label><input type="radio" name="allen-mse" value="negativo em MSE"> Negativo bilateral</label>
+                <label><input type="radio" name="allen-mse" value="positivo em artéria radial esquerda"> Radial positivo</label>
+                <label><input type="radio" name="allen-mse" value="positivo em artéria ulnar esquerda"> Ulnar positivo</label>
               </div>
             </div>
           </div>
@@ -1452,6 +1468,7 @@
           <div class="field field-suporte-o2">
             <label>Suporte de O₂</label>
             <select id="options-suporte-o2">
+              <option value="">Selecione o tipo de suporte</option>
               <option value="baixo fluxo do tipo cateter nasal">Cateter Nasal</option>
               <option value="baixo fluxo do tipo máscara simples">Máscara Simples</option>
               <option value="baixo fluxo do tipo macronebulizacao">Macronebulização</option>
@@ -1474,6 +1491,7 @@
           <div class="field field-vm">
             <label>Modo Ventilatório</label>
             <select id="options-vm">
+              <option value="">Selecione o modo ventilatório</option>
               <option value="PCV">PCV</option>
               <option value="PRVC">PRVC</option>
               <option value="VCV">VCV</option>
@@ -1567,6 +1585,7 @@
           <div class="field field-secrecao-asp">
             <label>Viscosidade da Secreção</label>
             <select id="options-secrecao-visc">
+             <option value=""> Selecionar</option>
              <option value="fluida"> Fluida</option>
              <option value="espessa"> Espessa</option>
             </select>
@@ -1574,6 +1593,7 @@
           <div class="field field-secrecao-asp">
             <label>Quantidade de Secreção</label>
             <select id="options-secrecao-quant">
+             <option value=""> Selecionar</option>
              <option value="pouca"> Pouca</option>
              <option value="média"> Média</option>
              <option value="grande"> Grande</option>
@@ -1582,6 +1602,7 @@
           <div class="field field-secrecao-asp">
             <label>Aspecto da Secreção</label>
             <select id="options-secrecao-quant">
+             <option value=""> Selecionar</option>
              <option value="seroso"> Seroso</option>
              <option value="mucoso"> Mucoso</option>
              <option value="purulento"> Purulento</option>
@@ -2191,16 +2212,11 @@
         </div>
         <div class="grid-2" style="margin-top:12px">
           <div class="field">
-            <label>Localização da Lesão</label>
-            <select id="lpp-local">
-              <option value="">Selecionar</option>
-              <option>Occipital</option><option>Escapular</option><option>Sacral</option>
-              <option>Trocanter D</option><option>Trocanter E</option>
-              <option>Glútea</option><option>Interglútea</option>
-              <option>Calcânea D</option><option>Calcânea E</option>
-              <option>MMSS D</option><option>MMSS E</option>
-              <option>MMII D</option><option>MMII E</option>
-            </select>
+            <label for="lpp-local">Localização selecionada no mapa</label>
+            <input type="text" id="lpp-local" placeholder="Clique em uma região do mapa" readonly>
+          </div>
+          <div class="mapa-lpp-container">
+            <iframe id="mapa-lpp" class="mapa-lpp" src="mapa-anatomico.html?embed=1" title="Mapa anatômico para selecionar a localização da lesão" loading="lazy"></iframe>
           </div>
           <div class="field">
             <label>Característica da Lesão</label>
@@ -2455,6 +2471,13 @@
               <label><input type="radio" name="queimadura-grau" value="4º grau, atigindo profundidade cutânea total com danos a tecidos subjacentes"> Tecidos Subjacentes</label>
             </div>
           </div>
+          <div class="field">
+            <label for="queimadura-local">Localização selecionada no mapa</label>
+            <input type="text" id="queimadura-local" placeholder="Clique em uma ou mais regiões do mapa" readonly>
+          </div>
+          <div class="mapa-lpp-container">
+            <iframe id="mapa-queimadura" class="mapa-lpp" src="corpo-selecionavel.html?embed=1" title="Mapa corporal para selecionar as regiões da queimadura" loading="lazy"></iframe>
+          </div>
         </div>
       </div>
       <div class="card">
@@ -2471,6 +2494,8 @@
               <label><input type="radio" name="machucado-tipo" value="contusa"> Contusa</label>
               <label><input type="radio" name="machucado-tipo" value="corto-contusa"> Corto-Contusa</label>
               <label><input type="radio" name="machucado-tipo" value="lacero-cortante"> Lacero-Cortante</label>
+              <label><input type="radio" name="machucado-tipo" value="perfuro-contuso"> Perfuro-Contusa</label>
+              <label><input type="radio" name="machucado-tipo" value="perfuro-cortante"> Perfuro-Cortante</label>
             </div>
           </div>
           <div class="field">
@@ -2487,10 +2512,17 @@
               <label><input type="radio" name="machucado-causa" value="agressão"> Agressão</label>
               <label><input type="radio" name="machucado-causa" value="mordedura"> Morderuda</label>
               <label><input type="radio" name="machucado-causa" value="prensagem"> Prensagem</label>
+              <label><input type="radio" name="machucado-causa" value="arma de fogo"> Arma de Fogo</label>
+              <label><input type="radio" name="machucado-causa" value="arma branca"> Arma Branca</label>
             </div>
           </div>
+          <br>
           <div class="field">
-            <label>Local</label>
+            <label for="machucado-local">Localização selecionada no mapa</label>
+            <input type="text" id="machucado-local" placeholder="Clique em uma região do mapa" readonly>
+          </div>
+          <div class="mapa-lpp-container">
+            <iframe id="mapa-machucado" class="mapa-lpp" src="mapa-anatomico.html?embed=1" title="Mapa anatômico para selecionar a localização da lesão" loading="lazy"></iframe>
           </div>
         </div>
       </div>
@@ -2511,6 +2543,7 @@
           <div class="field">
             <label>Edemas MSD</label>
             <div class="radio-group">
+              <label><input type="radio" name="edema-msd" value="ausente"> Ausente</label>
               <label><input type="radio" name="edema-msd" value="1/4"> 1/4</label>
               <label><input type="radio" name="edema-msd" value="2/4"> 2/4</label>
               <label><input type="radio" name="edema-msd" value="3/4"> 3/4</label>
@@ -2520,6 +2553,7 @@
           <div class="field">
             <label>Edemas MSE</label>
             <div class="radio-group">
+              <label><input type="radio" name="edema-mse" value="ausente"> Ausente</label>
               <label><input type="radio" name="edema-mse" value="1/4"> 1/4</label>
               <label><input type="radio" name="edema-mse" value="2/4"> 2/4</label>
               <label><input type="radio" name="edema-mse" value="3/4"> 3/4</label>
@@ -2560,8 +2594,19 @@
               <label><input type="checkbox" name="mmss-fav" value="direita"> Direita</label>
             </div>
           </div>
-          <div class="field">
-            <label>Amputação</label>
+        </div>
+        <div class="device-block">
+          <div class="device-header" onclick="toggleDevice(this)">
+            <span>Amputação de Membros Superiores</span><span>▾</span>
+          </div>
+          <div class="device-body">
+            <div class="field">
+              <label for="amputacao-ms-local">Amputação</label>
+              <input type="text" id="amputacao-ms-local" placeholder="Selecione no mapa" readonly>
+            </div>
+            <div class="mapa-amputacao-container">
+              <iframe id="mapa-amputacao-ms" class="mapa-amputacao" src="amputacao-ms.html?embed=1" title="Mapa de amputação dos membros superiores" loading="lazy"></iframe>
+            </div>
           </div>
         </div>
       </div>
@@ -2571,6 +2616,7 @@
           <div class="field">
             <label>Edemas MID</label>
             <div class="radio-group">
+              <label><input type="radio" name="edema-mid" value="ausente"> Ausente</label>
               <label><input type="radio" name="edema-mid" value="1/4"> 1/4</label>
               <label><input type="radio" name="edema-mid" value="2/4"> 2/4</label>
               <label><input type="radio" name="edema-mid" value="3/4"> 3/4</label>
@@ -2580,6 +2626,7 @@
           <div class="field">
             <label>Edemas MIE</label>
             <div class="radio-group">
+              <label><input type="radio" name="edema-mie" value="ausente"> Ausente</label>
               <label><input type="radio" name="edema-mie" value="1/4"> 1/4</label>
               <label><input type="radio" name="edema-mie" value="2/4"> 2/4</label>
               <label><input type="radio" name="edema-mie" value="3/4"> 3/4</label>
@@ -2624,13 +2671,24 @@
             </div>
           </div>
           <div class="field">
-            <label>Amputação</label>
-          </div>
-          <div class="field">
             <label>Sinal de Babinski</label>
             <div class="radio-group">
               <label><input type="radio" name="panturrilha" value="Sinal de Babinski positivo"> Positivo</label>
               <label><input type="radio" name="panturrilha" value="Sinal de Babinski negativo"> Negativo</label>
+            </div>
+          </div>
+        </div>
+        <div class="device-block">
+          <div class="device-header" onclick="toggleDevice(this)">
+            <span>Amputação de Membros Inferiores</span><span>▾</span>
+          </div>
+          <div class="device-body">
+            <div class="field">
+              <label for="amputacao-mi-local">Amputação</label>
+              <input type="text" id="amputacao-mi-local" placeholder="Selecione no mapa" readonly>
+            </div>
+            <div class="mapa-amputacao-container">
+              <iframe id="mapa-amputacao-mi" class="mapa-amputacao" src="amputacao-mi.html?embed=1" title="Mapa de amputação dos membros inferiores" loading="lazy"></iframe>
             </div>
           </div>
         </div>
@@ -4367,6 +4425,58 @@
   }
   updateNav();
 
+  // Mapa LPP
+  window.addEventListener('message', event => {
+    if (event.data?.type !== 'mapa-anatomico-change') return;
+    const mapa = document.getElementById('mapa-lpp');
+    if (mapa && event.source !== mapa.contentWindow) return;
+    const regioes = Array.isArray(event.data.regioes) ? event.data.regioes : [];
+    const campoLocal = document.getElementById('lpp-local');
+    if (!campoLocal) return;
+    campoLocal.value = regioes.length
+      ? regioes.map(regiao => `${regiao.regiao} (${regiao.vista})`).join(', ')
+      : '';
+  });
+
+  // Mapa de queimaduras
+  window.addEventListener('message', event => {
+    if (event.data?.type !== 'corpo-selecionavel-change') return;
+    const mapa = document.getElementById('mapa-queimadura');
+    if (mapa && event.source !== mapa.contentWindow) return;
+    const regioes = Array.isArray(event.data.regioes) ? event.data.regioes : [];
+    const campoLocal = document.getElementById('queimadura-local');
+    if (!campoLocal) return;
+    campoLocal.value = regioes.map(regiao => `${regiao.nome} (${regiao.vista})`).join(', ');
+  });
+
+  // Mapas de amputação
+  window.addEventListener('message', event => {
+    const tipos = {
+      'amputacao-ms-change': ['mapa-amputacao-ms', 'amputacao-ms-local'],
+      'amputacao-mi-change': ['mapa-amputacao-mi', 'amputacao-mi-local']
+    };
+    const destino = tipos[event.data?.type];
+    if (!destino) return;
+    const mapa = document.getElementById(destino[0]);
+    if (mapa && event.source !== mapa.contentWindow) return;
+    const amputacoes = Array.isArray(event.data.amputacoes) ? event.data.amputacoes : [];
+    const campo = document.getElementById(destino[1]);
+    if (campo) campo.value = amputacoes.map(amputacao => amputacao.descricao).join(' | ');
+  });
+
+  // Mapa Machucado
+  window.addEventListener('message', event => {
+    if (event.data?.type !== 'mapa-anatomico-change') return;
+    const mapa = document.getElementById('mapa-machucado');
+    if (mapa && event.source !== mapa.contentWindow) return;
+    const regioes = Array.isArray(event.data.regioes) ? event.data.regioes : [];
+    const campoLocal = document.getElementById('machucado-local');
+    if (!campoLocal) return;
+    campoLocal.value = regioes.length
+      ? regioes.map(regiao => `${regiao.regiao} (${regiao.vista})`).join(', ')
+      : '';
+  });
+
   // ── Define data/hora padrão ────────────────────────────────────────────────────────
   const now = new Date();
   document.getElementById('data-evolucao').value = now.toISOString().split('T')[0];
@@ -5336,6 +5446,9 @@
     const peleAlt = getChecks('pele-alt');
     const lppTipo = getVal('lpp-tipo');
     const lppLocal = getVal('lpp-local');
+    const queimaduraTipo = getRadio('queimadura-tipo');
+    const queimaduraGrau = getRadio('queimadura-grau');
+    const queimaduraLocal = getVal('queimadura-local');
 
     // Membros
     const edemaMMSS = getRadio('edema-mmss');
@@ -5343,6 +5456,8 @@
     const edemaMMII = getRadio('edema-mmii');
     const panturrilha = getRadio('panturrilha');
     const extMMII = getChecks('ext-mmii');
+    const amputacaoMMSS = getVal('amputacao-ms-local');
+    const amputacaoMMII = getVal('amputacao-mi-local');
 
     // Dispositivos
     const avpLocal = getRadio('avp-local');
@@ -5549,6 +5664,11 @@
         }[lppTipo] || lppTipo;
         corpo += `. ${lppTexto}${lppLocal ? ' em região ' + lppLocal : ''}`;
       }
+      if (queimaduraTipo || queimaduraGrau || queimaduraLocal) {
+        corpo += `. Queimadura${queimaduraTipo ? ' ' + queimaduraTipo : ''}`;
+        if (queimaduraGrau) corpo += `, ${queimaduraGrau}`;
+        if (queimaduraLocal) corpo += `, localizada em ${queimaduraLocal}`;
+      }
       corpo += '.\n\n';
 
       // Membros
@@ -5556,13 +5676,19 @@
       if (edemaMMSS || extMMSS.length > 0) {
         corpo += `MMSS ${edemaMMSS}`;
         if (extMMSS.length > 0) corpo += `, extremidades ${extMMSS.join(', ')}`;
+        if (amputacaoMMSS) corpo += `, ${amputacaoMMSS}`;
         corpo += '. ';
+      } else if (amputacaoMMSS) {
+        corpo += `MMSS: ${amputacaoMMSS}. `;
       }
       if (edemaMMII || panturrilha || extMMII.length > 0) {
         corpo += `MMII ${edemaMMII}`;
         if (panturrilha) corpo += `, panturrilhas ${panturrilha}`;
         if (extMMII.length > 0) corpo += `, extremidades ${extMMII.join(', ')}`;
+        if (amputacaoMMII) corpo += `, ${amputacaoMMII}`;
         corpo += '.';
+      } else if (amputacaoMMII) {
+        corpo += `MMII: ${amputacaoMMII}.`;
       }
       corpo += '\n\n';
 
@@ -5743,8 +5869,8 @@
       if (temp && classTemp) corpo += `${classTemp} (${temp}°C). `;
       if (ccInteg) corpo += `Couro cabeludo ${ccInteg} e ${ccLimp}. `;
       if (genInteg) corpo += `Genitálias ${genInteg}. `;
-      if (edemaMMSS) corpo += `MMSS: ${edemaMMSS}, extremidades ${extMMSS.join(', ')}. `;
-      if (edemaMMII) corpo += `MMII: ${edemaMMII}, panturrilhas ${panturrilha}. `;
+      if (edemaMMSS || amputacaoMMSS) corpo += `MMSS: ${[edemaMMSS, extMMSS.length ? 'extremidades ' + extMMSS.join(', ') : '', amputacaoMMSS].filter(Boolean).join(', ')}. `;
+      if (edemaMMII || amputacaoMMII) corpo += `MMII: ${[edemaMMII, panturrilha ? 'panturrilhas ' + panturrilha : '', amputacaoMMII].filter(Boolean).join(', ')}. `;
       if (peleInteg) corpo += `Integridade da pele: ${peleInteg}${peleAlt.length > 0 ? ' (' + peleAlt.join(', ') + ')' : ''}.`;
       corpo += '\n\n';
 
