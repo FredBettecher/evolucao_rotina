@@ -91,6 +91,25 @@
   .mapa-lpp { display: block; width: 500px; height: 535px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
   .mapa-amputacao-container { grid-column: 1 / -1; margin: auto; }
   .mapa-amputacao { display: block; width: 500px; height: 510px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .mapa-dreno-container { grid-column: 1 / -1; margin: auto; }
+  .mapa-dreno { display: block; width: 400px; height: 410px; overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+  .mapas-quadrantes { display: flex; gap: 16px; margin-top: 16px; align-items: flex-start; }
+  .mapa-quadrante-field { flex: 1 1 0; min-width: 0; }
+  .mapa-massas-container, .mapa-palpacao-container { margin: 0; }
+  .mapa-massas, .mapa-palpacao {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: 300px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  @media (max-width: 700px) {
+    .mapas-quadrantes { flex-direction: column; }
+    .mapa-quadrante-field { width: 100%; }
+  }
 
   /* ── Sidebar Nav ── */
   .sidebar {
@@ -1106,7 +1125,11 @@
           </div>
           <br>
           <div class="field">
-              <label><input type="checkbox" name="pescoco" value="Sinal de Brudzinski positivo, apresentando rigidez nucal."> Sinal de Brudzinski positivo</label>
+            <label>Sinal de Brudzinski</label>
+            <div class="radio-group">
+              <label><input type="radio" name="pescoco-brudzinski" value="Sinal de Brudzinski positivo, apresentando rigidez nucal."> Positivo</label>
+              <label><input type="radio" name="pescoco-brudzinski" value="Sinal de Brudzinski negativo."> Negativo</label>
+            </div>
           </div>
         </div>
       </div>
@@ -1671,6 +1694,27 @@
               <label><input type="radio" name="rha" value="hiperativos"> Hiperativos</label>
             </div>
           </div>
+          <div></div>
+        </div>
+        <div class="mapas-quadrantes">
+          <div class="mapa-quadrante-field" id="mapa-massas-field" style="display:none;">
+            <div class="field">
+              <label for="massas-local">Região das massas palpáveis</label>
+              <input type="text" id="massas-local" placeholder="Clique em uma ou mais regiões do mapa" readonly>
+            </div>
+            <div class="mapa-massas-container">
+              <iframe id="mapa-massas" class="mapa-massas" src="quadrantes-abdominais.html?embed=1" title="Mapa dos quadrantes para localizar massas palpáveis" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="mapa-quadrante-field" id="mapa-palpacao-field" style="display:none;">
+            <div class="field">
+              <label for="palpacao-local">Região dolorosa à palpação</label>
+              <input type="text" id="palpacao-local" placeholder="Clique em uma ou mais regiões do mapa" readonly>
+            </div>
+            <div class="mapa-palpacao-container">
+              <iframe id="mapa-palpacao" class="mapa-palpacao" src="quadrantes-abdominais.html?embed=1" title="Mapa dos quadrantes para localizar dor à palpação" loading="lazy"></iframe>
+            </div>
+          </div>
         </div>
       </div>
       <div class="card">
@@ -1755,40 +1799,6 @@
         <div class="field dieta-sne-npt">
             <label>Vazão (ml/h)</label>
             <input type="number" min="0" max="200" step="0.1" style="width: 50%;">
-        </div>
-      </div>
-      <div class="device-block">
-        <div class="device-header" onclick="toggleDevice(this)">
-          <span>Cicatriz Cirúrgica</span><span>▾</span>
-        </div>
-        <div class="device-body">
-          <div class="field">
-            <label>Incisão Cirúrgica</label>
-            <div class="radio-group cicatriz-incisao">
-              <label><input type="radio" name="cicatriz-incisao" value="recente"> Recente</label>
-              <label><input type="radio" name="cicatriz-incisao" value="prévia"> Prévia</label>
-            </div>
-          </div>
-          <div class="incisao-recente" style="margin-top: 16px; width: 50%;">
-            <div class="field">
-              <label>Característica</label>
-              <select id="cicatriz-caracteristica">
-                <option value="">Selecionar</option>
-                <option value="seca">Seca</option>
-                <option value="exsudativa de aspecto seroso">Exsudativa seroso</option>
-                <option value="exsudativa de aspecto purulento">Exsudativa purulenta</option>
-                <option value="exsudativa de aspecto serosanguinolento">Exsudativa serosanguinolento</option>
-                <option value="exsudativa de aspecto sanguinolento">Exsudativa sanguinolento</option>
-              </select>
-            </div>
-            <div class="field" style="margin-top: 16px;">
-              <label>Integridade dos Pontos</label>
-              <div class="radio-group">
-                <label><input type="radio" name="cicatriz-incisao" value="íntegros"> Íntegros</label>
-                <label><input type="radio" name="cicatriz-incisao" value="rompidos"> Rompidos</label>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
       <div class="device-block pc-feminino">
@@ -2195,9 +2205,11 @@
           </div>
         </div>
       </div>
-      <!-- Adicionar lógica de duplicação no card-->
-      <div class="card">
-        <div class="card-title">Lesões Por Pressão (LPP)</div>
+      <div class="device-block">
+        <div class="device-header" onclick="toggleDevice(this)">
+          <span>Lesões Por Pressão (LPP)</span><span>▾</span>
+        </div>
+        <div class="device-body">
         <div class="field">
           <label>Tipo de Lesão</label>
           <select id="lpp-tipo">
@@ -2433,25 +2445,38 @@
             <label><input type="checkbox" style="margin-top: 16px;" name="lpp-curativo" value="Curativo estéril e contínuo devido a terapia por pressão negativa"> Curativo por pressão negativa</label>
           </div>
         </div>
-      </div>
-      <div class="card">
-        <div class="card-title">
-          Lesões Gerais
-        </div>
-        <div class="field">
-          <label>Tipo de Lesão</label>
-          <select id="lesoes-gerais">
-            <option value="">Nenhuma lesão registrada</option>
-            <option value="lesão tissular profunda">Lesão Tissular Profunda</option>
-            <option value="flictena não rompido">Flictena Não Rompido</option>
-            <option value="dermatite">Dermatite</option>
-          </select>
         </div>
       </div>
-      <div class="card">
-        <div class="card-title">
-          Queimaduras
+      <div class="device-block">
+        <div class="device-header" onclick="toggleDevice(this)">
+          <span>Lesões Gerais</span><span>▾</span>
         </div>
+        <div class="device-body">
+        <div class="grid-2">
+          <div class="field">
+            <label>Tipo de Lesão</label>
+            <select id="lesoes-gerais">
+              <option value="">Nenhuma lesão registrada</option>
+              <option value="lesão tissular profunda">Lesão Tissular Profunda</option>
+              <option value="flictena não rompido">Flictena Não Rompido</option>
+              <option value="dermatite">Dermatite</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="lesoes-gerais-local">Locais selecionados no mapa</label>
+            <input type="text" id="lesoes-gerais-local" placeholder="Clique em uma ou mais regiões do mapa" readonly>
+          </div>
+          <div class="mapa-lpp-container">
+            <iframe id="mapa-lesoes-gerais" class="mapa-lpp" src="mapa-anatomico.html?embed=1" title="Mapa corporal para selecionar a localização da lesão" loading="lazy"></iframe>
+          </div>
+        </div>
+        </div>
+      </div>
+      <div class="device-block">
+        <div class="device-header" onclick="toggleDevice(this)">
+          <span>Queimaduras</span><span>▾</span>
+        </div>
+        <div class="device-body">
         <div class="grid-2">
           <div class="field">
             <label>Tipo de Queimadura</label>
@@ -2479,11 +2504,13 @@
             <iframe id="mapa-queimadura" class="mapa-lpp" src="corpo-selecionavel.html?embed=1" title="Mapa corporal para selecionar as regiões da queimadura" loading="lazy"></iframe>
           </div>
         </div>
-      </div>
-      <div class="card">
-        <div class="card-title">
-          Machucados
         </div>
+      </div>
+      <div class="device-block">
+        <div class="device-header" onclick="toggleDevice(this)">
+          <span>Machucados</span><span>▾</span>
+        </div>
+        <div class="device-body">
         <div class="grid-2">
           <div class="field">
             <label>Tipo de Ferida</label>
@@ -2525,6 +2552,41 @@
             <iframe id="mapa-machucado" class="mapa-lpp" src="mapa-anatomico.html?embed=1" title="Mapa anatômico para selecionar a localização da lesão" loading="lazy"></iframe>
           </div>
         </div>
+        </div>
+      </div>
+      <div class="device-block">
+        <div class="device-header" onclick="toggleDevice(this)">
+          <span>Cicatriz Cirúrgica</span><span>▾</span>
+        </div>
+        <div class="device-body">
+          <div class="field">
+            <label>Incisão Cirúrgica</label>
+            <div class="radio-group cicatriz-incisao">
+              <label><input type="radio" name="cicatriz-incisao" value="recente"> Recente</label>
+              <label><input type="radio" name="cicatriz-incisao" value="prévia"> Prévia</label>
+            </div>
+          </div>
+          <div class="incisao-recente" style="margin-top: 16px; width: 50%;">
+            <div class="field">
+              <label>Característica</label>
+              <select id="cicatriz-caracteristica">
+                <option value="">Selecionar</option>
+                <option value="seca">Seca</option>
+                <option value="exsudativa de aspecto seroso">Exsudativa seroso</option>
+                <option value="exsudativa de aspecto purulento">Exsudativa purulenta</option>
+                <option value="exsudativa de aspecto serosanguinolento">Exsudativa serosanguinolento</option>
+                <option value="exsudativa de aspecto sanguinolento">Exsudativa sanguinolento</option>
+              </select>
+            </div>
+            <div class="field" style="margin-top: 16px;">
+              <label>Integridade dos Pontos</label>
+              <div class="radio-group">
+                <label><input type="radio" name="cicatriz-ponto" value="íntegros"> Íntegros</label>
+                <label><input type="radio" name="cicatriz-ponto" value="rompidos"> Rompidos</label>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -2539,7 +2601,7 @@
       </div>
       <div class="card">
         <div class="card-title">Membros Superiores</div>
-        <div class="grid-2">
+        <div class="grid-2" style="margin-bottom: 10px;">
           <div class="field">
             <label>Edemas MSD</label>
             <div class="radio-group">
@@ -2599,7 +2661,7 @@
           <div class="device-header" onclick="toggleDevice(this)">
             <span>Amputação de Membros Superiores</span><span>▾</span>
           </div>
-          <div class="device-body">
+          <div class="device-body" style="margin-top: 10px;">
             <div class="field">
               <label for="amputacao-ms-local">Amputação</label>
               <input type="text" id="amputacao-ms-local" placeholder="Selecione no mapa" readonly>
@@ -2612,7 +2674,7 @@
       </div>
       <div class="card">
         <div class="card-title">Membros Inferiores</div>
-        <div class="grid-2">
+        <div class="grid-2" style="margin-bottom: 10px;">
           <div class="field">
             <label>Edemas MID</label>
             <div class="radio-group">
@@ -3161,6 +3223,15 @@
                 <label><input type="radio" name="gtt-barreira" value="pó"> Pó</label>
               </div>
             </div>
+            <div>
+              <div class="field">
+                <label for="ostio-local">Região de localização do óstio</label>
+                <input type="text" id="ostio-local" placeholder="Clique em uma ou mais regiões do mapa" readonly>
+              </div>
+                <div class="mapa-palpacao-container">
+                <iframe id="mapa-ostio" class="mapa-palpacao" src="quadrantes-abdominais.html?embed=1" title="Mapa dos quadrantes para localizar dor à palpação" loading="lazy"></iframe>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -3396,6 +3467,10 @@
             <div class="field">
               <!-- Inserir seleção por imagem -->
               <label>Localização</label>
+              <input type="text" id="dreno-local" placeholder="Selecione no mapa" readonly>
+              <div class="mapa-dreno-container">
+                <iframe id="mapa-dreno" class="mapa-dreno" src="regioes-abdominais.html?embed=1" title="Mapa anatômico para selecionar a localização do dreno" loading="lazy"></iframe>
+              </div>
             </div>
           </div>
         </div>
@@ -3414,7 +3489,8 @@
 
       <div class="card">
         <div class="card-title">Tipos de Drogas</div>
-        <div class="grid-3">
+        <h4>Em construção</h4>
+        <!-- <div class="grid-3">
           <div class="field">
             <label>Selecio o Medicamento</label>
             <select id="medicacao-tipos">
@@ -3445,7 +3521,7 @@
             <label>Dosagem (mcg/kg/min)</label>
             <input type="number" name="medicacao-quant" id="medicacao-calc" min="0" step="0.1">
           </div>
-        </div>
+        </div> -->
       </div>
     </div>
 
@@ -4425,6 +4501,35 @@
   }
   updateNav();
 
+  function atualizarMapasAbdominais() {
+    const massasPresente = document.querySelector('input[name="massas"]:checked')?.value === 'presença de massas palpáveis';
+    const palpacaoDolorosa = document.querySelector('input[name="palpacao"]:checked')?.value &&
+      document.querySelector('input[name="palpacao"]:checked').value !== 'Indolor';
+    document.getElementById('mapa-massas-field').style.display = massasPresente ? 'block' : 'none';
+    document.getElementById('mapa-palpacao-field').style.display = palpacaoDolorosa ? 'block' : 'none';
+  }
+
+  document.querySelectorAll('input[name="massas"], input[name="palpacao"]')
+    .forEach(input => input.addEventListener('change', atualizarMapasAbdominais));
+  atualizarMapasAbdominais();
+
+  window.addEventListener('message', event => {
+    if (event.data?.type !== 'quadrantes-abdominais-change') return;
+    const regioes = Array.isArray(event.data.regioes) ? event.data.regioes : [];
+    const destinos = [
+      ['mapa-massas', 'massas-local'],
+      ['mapa-palpacao', 'palpacao-local'],
+      ['mapa-ostio', 'ostio-local']
+    ];
+    const destino = destinos.find(([mapaId]) => {
+      const mapa = document.getElementById(mapaId);
+      return mapa && event.source === mapa.contentWindow;
+    });
+    if (!destino) return;
+    const campoLocal = document.getElementById(destino[1]);
+    if (campoLocal) campoLocal.value = regioes.map(regiao => regiao.nome).join(', ');
+  });
+
   // Mapa LPP
   window.addEventListener('message', event => {
     if (event.data?.type !== 'mapa-anatomico-change') return;
@@ -4447,6 +4552,20 @@
     const campoLocal = document.getElementById('queimadura-local');
     if (!campoLocal) return;
     campoLocal.value = regioes.map(regiao => `${regiao.nome} (${regiao.vista})`).join(', ');
+  });
+
+  // Mapa de lesões gerais
+  window.addEventListener('message', event => {
+    if (event.data?.type !== 'mapa-anatomico-change') return;
+    const mapa = document.getElementById('mapa-lesoes-gerais');
+    if (mapa && event.source !== mapa.contentWindow) return;
+    const regioes = Array.isArray(event.data.regioes) ? event.data.regioes : [];
+    const campoLocal = document.getElementById('lesoes-gerais-local');
+    if (!campoLocal) return;
+    campoLocal.value = regioes
+      .map(regiao => `${regiao.regiao || regiao.nome || ''}${regiao.vista ? ` (${regiao.vista})` : ''}`)
+      .filter(Boolean)
+      .join(', ');
   });
 
   // Mapas de amputação
@@ -4474,6 +4593,19 @@
     if (!campoLocal) return;
     campoLocal.value = regioes.length
       ? regioes.map(regiao => `${regiao.regiao} (${regiao.vista})`).join(', ')
+      : '';
+  });
+
+  // Mapa Dreno
+  window.addEventListener('message', event => {
+    if (event.data?.type !== 'mapa-dreno-change') return;
+    const mapa = document.getElementById('mapa-dreno');
+    if (mapa && event.source !== mapa.contentWindow) return;
+    const regioes = Array.isArray(event.data.regioes) ? event.data.regioes : [];
+    const campoLocal = document.getElementById('dreno-local');
+    if (!campoLocal) return;
+    campoLocal.value = regioes.length
+      ? regioes.map(regiao => regiao.regiao || regiao.nome || '').filter(Boolean).join(', ')
       : '';
   });
 
@@ -5015,12 +5147,14 @@
   }
 
   // ── Medicação ────────────────────────────────────────────────────────────────────────────────────────────
-  function calcMed() {
-    const dosagem = parseFloat(document.getElementById('medicacao-dos').value);
-    if (isNaN(dosagem)) return;
-    // let c = dosagem * 
-    document.getElementById('medicacao-calc').textContent = c;
-  }
+  // function calcMed() {
+  //   const dosagem = parseFloat(document.getElementById('medicacao-dos').value);
+  //   if (isNaN(dosagem)) return;
+  //   const peso = parseFloat(document.getElementById('peso').value)
+  //   if (isNaN(peso)) return;
+  //   let c = dosagem * peso 
+  //   document.getElementById('medicacao-calc').textContent = c;
+  // }
 
   // ── BPS ────────────────────────────────────────────────────────────────────────────────────────────
   ['bps-exp','bps-mmss','bps-vm'].forEach(id => {
@@ -5421,6 +5555,8 @@
     const abdTensao = getRadio('abdome-tensao');
     const palpacao = getRadio('palpacao');
     const massas = getRadio('massas');
+    const massasLocal = getVal('massas-local');
+    const palpacaoLocal = getVal('palpacao-local');
     const rha = getRadio('rha');
     const tipoDieta = getVal('tipo-dieta');
     const aceitacao = getRadio('aceitacao');
@@ -5446,6 +5582,8 @@
     const peleAlt = getChecks('pele-alt');
     const lppTipo = getVal('lpp-tipo');
     const lppLocal = getVal('lpp-local');
+    const lesoesGerais = getVal('lesoes-gerais');
+    const lesoesGeraisLocal = getVal('lesoes-gerais-local');
     const queimaduraTipo = getRadio('queimadura-tipo');
     const queimaduraGrau = getRadio('queimadura-grau');
     const queimaduraLocal = getVal('queimadura-local');
@@ -5614,7 +5752,9 @@
       corpo += 'ABDOME:\n';
       if (abdForma || abdTensao) corpo += `Abdome ${[abdForma, abdTensao].filter(Boolean).join(', ')}`;
       if (palpacao) corpo += `, ${palpacao} à palpação`;
+      if (palpacaoLocal && palpacao !== 'Indolor') corpo += ` em ${palpacaoLocal}`;
       if (massas) corpo += `, ${massas}`;
+      if (massasLocal && massas === 'presença de massas palpáveis') corpo += ` em ${massasLocal}`;
       if (rha) corpo += `, com ruídos hidroaéreos ${rha}`;
       if (tipoDieta) {
         const dietaTexto = {
@@ -5663,6 +5803,9 @@
           'lpp-ltp':'Lesão Tissular Profunda','dermatite':'Dermatite','queimadura':'Queimadura'
         }[lppTipo] || lppTipo;
         corpo += `. ${lppTexto}${lppLocal ? ' em região ' + lppLocal : ''}`;
+      }
+      if (lesoesGerais) {
+        corpo += `. ${lesoesGerais}${lesoesGeraisLocal ? ' em região ' + lesoesGeraisLocal : ''}`;
       }
       if (queimaduraTipo || queimaduraGrau || queimaduraLocal) {
         corpo += `. Queimadura${queimaduraTipo ? ' ' + queimaduraTipo : ''}`;
