@@ -642,15 +642,15 @@
         <div class="device-body">
           <div class="grid-1">
             <div class="field">
-                <label><input type="checkbox" name="pescoco" value="devido a labilidade pressórica"> Labilidade pressórica</label>
+                <label><input type="checkbox" name="alt-pa" value="devido a labilidade pressórica"> Labilidade pressórica</label>
             </div>
             <br>
             <div class="field">
-                <label><input type="checkbox" name="pescoco" value="apresentando hipotensão postural"> Hipotensão postural</label>
+                <label><input type="checkbox" name="alt-pa" value="apresentando hipotensão postural"> Hipotensão postural</label>
             </div>
             <br>
             <div class="field">
-                <label><input type="checkbox" name="pescoco" value="apresentando hipotensão paradoxal"> Hipotensão paradoxal</label>
+                <label><input type="checkbox" name="alt-pa" value="apresentando hipotensão paradoxal"> Hipotensão paradoxal</label>
             </div>
           </div>
         </div>
@@ -672,35 +672,27 @@
           <div class="field">
             <label>Estado de Consciência</label>
             <div class="radio-group" id="rg-consciencia">
-              <label><input type="radio" name="consciencia" value="Lúcido"> Lúcido</label>
-              <label><input type="radio" name="consciencia" value="Sonolento"> Sonolento</label>
-              <label><input type="radio" name="consciencia" value="Sedado"> Sedado</label>
-              <label><input type="radio" name="consciencia" value="Comatoso"> Comatoso</label>
+              <label><input type="radio" name="consciencia" value="lúcido"> Lúcido</label>
+              <label><input type="radio" name="consciencia" value="sonolento"> Sonolento</label>
+              <label><input type="radio" name="consciencia" value="sedado"> Sedado</label>
+              <label><input type="radio" name="consciencia" value="comatoso"> Comatoso</label>
             </div>
           </div>
           <div class="field consciencia">
             <label>Orientação</label>
             <div class="radio-group">
-              <label><input type="radio" name="orientacao" value="Orientado"> Orientado</label>
-              <label><input type="radio" name="orientacao" value="Algorientado"> Algorientado</label>
-              <label><input type="radio" name="orientacao" value="Obnubilado"> Obnubilado</label>
-              <label><input type="radio" name="orientacao" value="Desorientado"> Desorientado</label>
+              <label><input type="radio" name="orientacao" value="orientado"> Orientado</label>
+              <label><input type="radio" name="orientacao" value="algorientado"> Algorientado</label>
+              <label><input type="radio" name="orientacao" value="obnubilado"> Obnubilado</label>
+              <label><input type="radio" name="orientacao" value="desorientado"> Desorientado</label>
             </div>
           </div>
           <div class="field consciencia">
             <label>Interação</label>
             <div class="radio-group">
-              <label><input type="radio" name="interacao" value="Interagindo"> Interagindo</label>
-              <label><input type="radio" name="interacao" value="Pouca interação"> Pouca interação</label>
-              <label><input type="radio" name="interacao" value="Sem interações"> Sem interações</label>
-            </div>
-          </div>
-          <div class="field consciencia">
-            <label>Mobilidade</label>
-            <div class="radio-group" id="rg-mobilidade">
-              <label><input type="radio" name="mobilidade" value="Deambulando"> Deambulando</label>
-              <label><input type="radio" name="mobilidade" value="Acamado"> Acamado</label>
-              <label><input type="radio" name="mobilidade" value="Restrito ao leito"> Restrito ao leito</label>
+              <label><input type="radio" name="interacao" value="interagindo com o examinador"> Interagindo</label>
+              <label><input type="radio" name="interacao" value="pouca interação com o examinador"> Pouca interação</label>
+              <label><input type="radio" name="interacao" value="sem interações com o examinador"> Sem interações</label>
             </div>
           </div>
           <div class="field consciencia">
@@ -713,14 +705,22 @@
               <label><input type="radio" name="estado-emocional" value="inquieto"> Inquieto</label>
             </div>
           </div>
+          <div class="field consciencia">
+            <label>Mobilidade</label>
+            <div class="radio-group" id="rg-mobilidade">
+              <label><input type="radio" name="mobilidade" value="deambulando"> Deambulando</label>
+              <label><input type="radio" name="mobilidade" value="acamado"> Acamado</label>
+              <label><input type="radio" name="mobilidade" value="restrito ao leito"> Restrito ao leito</label>
+            </div>
+          </div>
           <div class="field deambulacao">
             <label>Deambulação</label>
             <div class="radio-group">
-              <label><input type="radio" name="deambulando" value="Deambulando sem auxílio"> sem auxílio</label>
-              <label><input type="radio" name="deambulando" value="Deambulando com acompanhante"> com acompanhante</label>
-              <label><input type="radio" name="deambulando" value="Deambulando com profissional"> com profissional</label>
-              <label><input type="radio" name="deambulando" value="Deambulando com andador"> com andador</label>
-              <label><input type="radio" name="deambulando" value="Deambulando com cadeira de rodas"> com cadeira de rodas</label>
+              <label><input type="radio" name="deambulando" value="sem auxílio"> Sem auxílio</label>
+              <label><input type="radio" name="deambulando" value="com acompanhante"> Com acompanhante</label>
+              <label><input type="radio" name="deambulando" value="com profissional"> Com profissional</label>
+              <label><input type="radio" name="deambulando" value="com andador"> Com andador</label>
+              <label><input type="radio" name="deambulando" value="com cadeira de rodas"> Com cadeira de rodas</label>
             </div>
           </div>
           <div class="field deambulacao">
@@ -865,8 +865,8 @@
           <div class="field">
             <label>Limpeza</label>
             <div class="radio-group">
-              <label><input type="radio" name="cc-limp" value="limpo"> Limpo</label>
-              <label><input type="radio" name="cc-limp" value="com sujidades"> Sujidades</label>
+              <label><input type="radio" name="cc-limp" value="com higiene adequada"> Limpo</label>
+              <label><input type="radio" name="cc-limp" value="apresentando sujidades"> Sujidades</label>
               <label><input type="radio" name="cc-limp" value="com presença de miíase"> Miíase</label>
               <label><input type="radio" name="cc-limp" value="com presença de pediculose"> Pediculose</label>
             </div>
@@ -879,12 +879,12 @@
             Seleção Múltipla
           </p>
           <div class="radio-group" id="lesao-couro-cabeludo">
-              <label><input type="checkbox" name="cc-lesao" value="frontal"> Frontal</label>
-              <label><input type="checkbox" name="cc-lesao" value="occipital"> Occipital</label>
-              <label><input type="checkbox" name="cc-lesao" value="parietal esquerdo"> Parietal esquerdo</label>
-              <label><input type="checkbox" name="cc-lesao" value="parietal direito"> Parietal direito</label>
-              <label><input type="checkbox" name="cc-lesao" value="temporal esquerdo"> Temporal esquerdo</label>
-              <label><input type="checkbox" name="cc-lesao" value="temporal direito"> Temporal direito</label>
+              <label><input type="checkbox" name="cc-lesao" value=" frontal"> Frontal</label>
+              <label><input type="checkbox" name="cc-lesao" value=" occipital"> Occipital</label>
+              <label><input type="checkbox" name="cc-lesao" value=" parietal esquerdo"> Parietal esquerdo</label>
+              <label><input type="checkbox" name="cc-lesao" value=" parietal direito"> Parietal direito</label>
+              <label><input type="checkbox" name="cc-lesao" value=" temporal esquerdo"> Temporal esquerdo</label>
+              <label><input type="checkbox" name="cc-lesao" value=" temporal direito"> Temporal direito</label>
           </div>
         </div>
       </div>
@@ -948,17 +948,18 @@
             <div class="radio-group" id="rg-na-lesao">
               <label><input type="radio" name="na-integ" value="íntegras"> Íntegras</label>
               <label><input type="radio" name="na-integ" value="lesionadas"> Lesionadas</label>
-              <label><input type="radio" name="na-integ" value="obstruída à direita"> Obstruída à direita</label>
-              <label><input type="radio" name="na-integ" value="obstruída à esquerda"> Obstruída à esquerda</label>
+              <label><input type="radio" name="na-integ" value="obstruídas à direita"> Obstruída à direita</label>
+              <label><input type="radio" name="na-integ" value="obstruídas à esquerda"> Obstruída à esquerda</label>
             </div>
           </div>
           <div class="field">
             <label>Integridade Auricular</label>
             <div class="radio-group" id="rg-au-lesao">
-              <label><input type="radio" name="au-integ" value="íntegras"> Íntegras</label>
-              <label><input type="radio" name="au-integ" value="hiperemiadas"> Hiperemiadas</label>
-              <label><input type="radio" name="au-integ" value="lesionada à direita"> Lesionada à direita</label>
-              <label><input type="radio" name="au-integ" value="lesionada à esquerda"> Lesionada à esquerda</label>
+              <label><input type="radio" name="au-integ" value="íntegros"> Íntegras</label>
+              <label><input type="radio" name="au-integ" value="hiperemiados"> Hiperemiadas</label>
+              <label><input type="radio" name="au-integ" value="lesionado à direita"> Lesionada à direita</label>
+              <label><input type="radio" name="au-integ" value="lesionado à esquerda"> Lesionada à esquerda</label>
+              <label><input type="radio" name="au-integ" value="lesionado bilateralmente"> Lesionada bilateralmente</label>
             </div>
           </div>
           <div class="field">
@@ -1060,10 +1061,10 @@
             <label>Paladar</label>
             <div class="radio-group">
               <label><input type="radio" name="paladar" value="preservado"> Preservado</label>
-              <label><input type="radio" name="paladar" value="digeusia"> Alterado</label>
-              <label><input type="radio" name="paladar" value="hipergeusia"> Aumentado</label>
-              <label><input type="radio" name="paladar" value="hipogeusia"> Diminuído</label>
-              <label><input type="radio" name="paladar" value="ageusia"> Ausente</label>
+              <label><input type="radio" name="paladar" value="com digeusia"> Alterado</label>
+              <label><input type="radio" name="paladar" value="com hipergeusia"> Aumentado</label>
+              <label><input type="radio" name="paladar" value="com hipogeusia"> Diminuído</label>
+              <label><input type="radio" name="paladar" value="com ageusia"> Ausente</label>
             </div>
           </div>
         </div>
@@ -1077,7 +1078,7 @@
               <label><input type="radio" name="denticao" value="completa"> Completa</label>
               <label><input type="radio" name="denticao" value="incompleta"> Incompleta</label>
               <label><input type="radio" name="denticao" value="ausente"> Ausente</label>
-              <label><input type="radio" name="denticao" value="restos radiculares"> Restos Radiculares</label>
+              <label><input type="radio" name="denticao" value="apresentando restos radiculares"> Restos Radiculares</label>
             </div>
           </div>
           <br>
@@ -1478,9 +1479,9 @@
           <div class="field">
             <label>Suporte de O₂</label>
             <div class="radio-group" id="suporte-o2">
-              <label><input type="radio" name="ritmo-resp" value="ar ambiente"> Ar ambiente</label>
-              <label><input type="radio" name="ritmo-resp" value="suporte de O₂"> Suporte de O₂</label>
-              <label><input type="radio" name="ritmo-resp" value="ventilação mecânica"> Ventilação Mecânica</label>
+              <label><input type="radio" name="resp-sup" value="ar ambiente"> Ar ambiente</label>
+              <label><input type="radio" name="resp-sup" value="suporte de O₂"> Suporte de O₂</label>
+              <label><input type="radio" name="resp-sup" value="ventilação mecânica"> Ventilação Mecânica</label>
             </div>
           </div>
           <!-- Suporte O₂ -->
@@ -4687,18 +4688,19 @@
     calcIMC();
   }
 
+  
   function calcIMC() {
     const peso = parseFloat(document.getElementById('peso').value);
     const altCm = parseFloat(document.getElementById('altura').value);
     const idade = parseInt(document.getElementById('idade').value);
     const sexo = document.getElementById('sexo').value;
-
+    
     // Faixa etária
     if (!isNaN(idade)) {
       let faixa = '';
-      if (idade >= 10 && idade <= 19) faixa = 'Adolescente (10–19)';
-      else if (idade >= 20 && idade <= 59) faixa = 'Adulto (20–59)';
-      else if (idade >= 60) faixa = 'Idoso (≥60)';
+      if (idade >= 10 && idade <= 19) faixa = 'Adolescente';
+      else if (idade >= 20 && idade <= 59) faixa = 'Adulto';
+      else if (idade >= 60) faixa = 'Idoso';
       document.getElementById('faixa-etaria').textContent = faixa || '—';
     }
 
@@ -4708,11 +4710,11 @@
       document.getElementById('imc-calc').textContent = imc.toFixed(1) + ' kg/m²';
       let cls = '';
       if (imc < 18.5) cls = 'Magreza';
-      else if (imc < 25) cls = 'Peso ideal';
+      else if (imc < 25) cls = 'Peso Ideal';
       else if (imc < 30) cls = 'Sobrepeso';
-      else if (imc < 35) cls = 'Obesidade grau I';
-      else if (imc < 40) cls = 'Obesidade grau II';
-      else cls = 'Obesidade grau III';
+      else if (imc < 35) cls = 'Obesidade Grau I';
+      else if (imc < 40) cls = 'Obesidade Grau II';
+      else cls = 'Obesidade Grau III';
       document.getElementById('imc-class').textContent = cls;
 
       // Waterlow
@@ -4805,7 +4807,7 @@
     const deambulacao = document.getElementById('rg-mobilidade');
     const camposConsc = document.querySelectorAll('.consciencia');
     const camposDeamb = document.querySelectorAll('.deambulacao');
-    const esconder = consciencia === 'Sedado' || consciencia === 'Comatoso';
+    const esconder = consciencia === 'sedado' || consciencia === 'comatoso';
     camposConsc.forEach(campo => {
       campo.style.display = esconder ? 'none' : 'block';
     });
@@ -4818,7 +4820,7 @@
       input.checked = false;
     });
     }
-    if (consciencia == 'Lúcido' || consciencia == 'Sonolento'){ 
+    if (consciencia == 'lúcido' || consciencia == 'sonolento'){ 
       document.getElementById('c-glasgow').style.display = "block";
       document.getElementById('c-rass').style.display = "none";
       document.getElementById('c-ramsey').style.display = "none";
@@ -4833,7 +4835,7 @@
   document.getElementById('rg-mobilidade').addEventListener('change', function(e) {
     const deambulacao = e.target.value;
     const campos = document.querySelectorAll('.deambulacao');
-    const esconder = deambulacao == 'Deambulando';
+    const esconder = deambulacao == 'deambulando';
     campos.forEach(campo => {
       campo.style.display = esconder ? 'block' : 'none';
     });
@@ -5509,6 +5511,7 @@
     const spo2 = getVal('spo2');
     const temp = getVal('temp'); const classTemp = document.getElementById('class-temp').textContent.replace('—','');
     const imc = document.getElementById('imc-calc').textContent.replace('—','');
+    const faixaEtaria = document.getElementById('faixa-etaria').textContent;
     const imcClass = document.getElementById('imc-class').textContent.replace('—','');
     const get = document.getElementById('get-calc').textContent.replace('—','');
 
@@ -5517,25 +5520,42 @@
     const orientacao = getRadio('orientacao');
     const interacao = getRadio('interacao');
     const mobilidade = getRadio('mobilidade');
+    const deambulacao = getRadio('deambulando')
     const forca = getRadio('forca-motora');
     const sensib = getRadio('sensibilidade');
+    const estado = getRadio('estado-emocional');
     const rass = getVal('rass');
     const ramsay = getVal('ramsay');
     const glasgowTotal = document.getElementById('glasgow-total').textContent.replace('—','');
 
     // Cabeça
     const ccInteg = getRadio('cc-integ');
-    const ccLesao = getRadio('cc-lesao');
+    const ccLesao = getChecks('cc-lesao');
     const ccLimp = getRadio('cc-limp');
     const pupilas = getRadio('pupilas');
     const foto = getRadio('foto');
     const escleras = getRadio('escleras');
+    const alteracoesOculares = getChecks('alteracoes-oculares');
+    const acuidadeVisual = getRadio('acuidade-visual');
+    const lateralizacaoVisual = getRadio('lt-acuidade-visual');
+    const integridadeNasal = getRadio('na-integ');
+    const integridadeAuricular = getRadio('au-integ');
+    const acuidadeAuditiva = getRadio('acuidade-auditiva');
+    const lateralizacaoAuditiva = getRadio('lt-acuidade-auditiva');
+    const aparelhoAuditivo = document.querySelector('.ap-auditivo input[type="checkbox"]:checked')?.value || '';
     const labiosInteg = getRadio('labios-integ');
     const labiosCor = getRadio('labios-cor');
+    const labiosLesao = getRadio('labios-lesao');
+    const labiosLateralidade = getRadio('labios-lateralidade');
     const mucosaOral = getRadio('mucosa-oral');
     const mucosaCor = getRadio('mucosa-cor');
+    const alteracoesLingua = getChecks('alt-lingua');
+    const alteracoesCavidadeOral = getChecks('alt-cav-oral');
+    const paladar = getRadio('paladar');
     const denticao = getRadio('denticao');
-    const narinas = getRadio('narinas');
+    const alteracoesArcadaDentaria = getChecks('alt-arc-dent');
+    const avaliacaoPescoco = getChecks('pescoco');
+    const sinalBrudzinski = getRadio('pescoco-brudzinski');
 
     // Cardiovascular
     const bulhas = getRadio('bulhas');
@@ -5680,22 +5700,24 @@
 
     if (fmt === 'cefalocaudal') {
       // Identificação
-      corpo += `Paciente ${nome}`;
-      if (sexo) corpo += `, ${sexo.toLowerCase()}`;
-      if (idade) corpo += `, ${idade} anos`;
-      if (peso && altura) corpo += `, ${peso}kg e ${altura}cm`;
-      if (imcClass) corpo += `, IMC ${imc} (${imcClass})`;
-      if (get) corpo += `, com necessidades calóricas estimadas em ${get} segundo Harris-Benedict`;
+      corpo = '';
+      if(nome !== 'Paciente') corpo += `Paciente ${nome}`;
+      else corpo += 'Paciente'
+      if (sexo) corpo += ` do sexo ${sexo.toLowerCase()}`;
+      if (idade) corpo += `, ${faixaEtaria.toLowerCase()} com ${idade} anos`;
+      if (peso && altura) corpo += `, pesando ${peso} kg e com ${altura} cm de altura`;
+      if (imcClass) corpo += `, IMC estimado em ${imc} e classificado como ${imcClass}`;
+      if (get) corpo += `, com necessidades calóricas estimadas em ${get}, segundo o método de Harris-Benedict, para manutenção do peso`;
       corpo += '.\n\n';
 
       // Sinais vitais
-      corpo += 'SINAIS VITAIS:\n';
-      if (fc && classFC) corpo += `FC: ${classFC} (${fc} bpm)`;
-      if (pas && pad) corpo += `, PA: ${pas}x${pad} mmHg (PAM ${pam})`;
-      if (fr && classFR) corpo += `, FR: ${classFR} (${fr} irpm)`;
-      if (temp && classTemp) corpo += `, Temperatura: ${classTemp} (${temp}°C)`;
-      if (spo2) corpo += `, SpO₂: ${spo2}%`;
-      corpo += '.\n\n';
+      // corpo += 'SINAIS VITAIS:\n';
+      // if (fc && classFC) corpo += `FC: ${classFC} (${fc} bpm)`;
+      // if (pas && pad) corpo += `, PA: ${pas}x${pad} mmHg (PAM ${pam})`;
+      // if (fr && classFR) corpo += `, FR: ${classFR} (${fr} irpm)`;
+      // if (temp && classTemp) corpo += `, Temperatura: ${classTemp} (${temp}°C)`;
+      // if (spo2) corpo += `, SpO₂: ${spo2}%`;
+      // corpo += '.\n\n';
 
       // Percepção
       const o = document.getElementById('glasgow-o').value;
@@ -5705,24 +5727,46 @@
       corpo += 'PERCEPÇÃO E COGNIÇÃO:\n';
       if (consciencia || orientacao || interacao) {
         corpo += `Paciente ${[consciencia, orientacao, interacao].filter(Boolean).join(', ')}`;
-        if (mobilidade) corpo += `, ${mobilidade}`;
+        if (estado) corpo += `, apresentando-se ${estado}`;
+        if (mobilidade) corpo += `. Encontra-se ${mobilidade}`;
+        if (deambulacao) corpo += ` ${deambulacao}`
         if (forca) corpo += `, com força motora ${forca}`;
-        if (sensib) corpo += ` e sensibilidade ${sensib}`;
-        corpo += '.';
+        if (sensib) corpo += ` e com sensibilidade ${sensib}`;
       }
-      if (glasgowTotal && glasgowTotal !== '—') corpo += ` ECG: (${o} + ${v} + ${m} - ${p}) ${glasgowTotal}.`;
-      if (rass && rass !== '') corpo += ` RASS: ${rass}.`;
-      if (ramsay && ramsay !== '') corpo += ` Escala de Ramsay: ${ramsay}.`;
-      corpo += '\n\n';
+      if (glasgowTotal && glasgowTotal !== '—') corpo += `. ECG (${o === '0' ? 'NT' : o} + ${v === '0' ? 'NT' : v} + ${m === '0' ? 'NT' : m} - ${p === '0' ? 'NT' : p}) ${glasgowTotal}`;
+      if (rass && rass !== '') corpo += ` com escala de RASS ${rass}`;
+      if (ramsay && ramsay !== '') corpo += ` com escala de Ramsay ${ramsay}`;
+      corpo += '.\n\n';
 
       // Cabeça e pescoço
       corpo += 'CABEÇA E PESCOÇO:\n';
-      if (ccInteg || ccLimp) corpo += `Couro cabeludo ${[ccInteg + ccLesao, ccLimp].filter(Boolean).join(', ')}. `;
-      if (pupilas || foto || escleras) corpo += `Olhos com pupilas ${pupilas}, ${foto} e escleras ${escleras}. `;
-      if (narinas) corpo += `Narinas ${narinas}. `;
-      if (labiosInteg || labiosCor) corpo += `Lábios ${[labiosInteg, labiosCor].filter(Boolean).join(', ')}. `;
-      if (mucosaOral || mucosaCor) corpo += `Cavidade oral ${[mucosaOral, mucosaCor].filter(Boolean).join(', ')}. `;
-      if (denticao) corpo += `Dentição ${denticao}.`;
+      if (ccInteg || ccLesao.length || ccLimp) corpo += `Couro cabeludo ${ccInteg} ${[...ccLesao, ccLimp].map(item => item.trim()).filter(Boolean).join(', ')}. `;
+      if (pupilas || foto || escleras) {
+        corpo += 'Olhos';
+        if (pupilas && foto) corpo += ` com pupilas ${pupilas}, ${foto}`;
+        else if (pupilas) corpo += ` com pupilas ${pupilas}`;
+        else if (foto) corpo += ` com pupilas ${foto}`;
+        if (escleras) corpo += ` com escleras ${escleras}`;
+        corpo += '. '
+      }
+      if (alteracoesOculares.length) corpo += `Apresentando ${alteracoesOculares.join(', ')}. `;
+      if (acuidadeVisual) corpo += `Acuidade visual ${acuidadeVisual}${lateralizacaoVisual ? ` ${lateralizacaoVisual}` : ''}. `;
+      if (integridadeNasal) corpo += `Narinas ${integridadeNasal}. `;
+      if (integridadeAuricular) corpo += `Ouvidos com pavilhão auricular ${integridadeAuricular}. `;
+      if (acuidadeAuditiva) corpo += `Acuidade auditiva ${acuidadeAuditiva}${lateralizacaoAuditiva ? ` ${lateralizacaoAuditiva}` : '.'} `;
+      if (aparelhoAuditivo) corpo += `${aparelhoAuditivo}. `;
+      if (labiosInteg) corpo += `Lábios ${[labiosInteg, labiosLesao, labiosLateralidade].filter(Boolean).join(' ')}`;
+      if (labiosInteg && labiosCor) corpo += ` e ${labiosCor}`
+      if (labiosInteg) corpo += '. '
+      if (mucosaOral || mucosaCor) corpo += `Cavidade oral ${[mucosaOral, mucosaCor].filter(Boolean).join(', ')}`;
+      if (alteracoesCavidadeOral.length) corpo += `; apresentando ${alteracoesCavidadeOral.join(', ')}. `;
+      if (alteracoesLingua.length) corpo += `Língua apresentando ${alteracoesLingua.join(', ')}. `;
+      if (paladar) corpo += `Paladar ${paladar}. `;
+      if (denticao) corpo += `Dentição ${denticao}`;
+      if (denticao && alteracoesArcadaDentaria.length) corpo += `, ${alteracoesArcadaDentaria.join(', ')}. `;
+      else if (alteracoesArcadaDentaria.length) corpo += `Paciente ${alteracoesArcadaDentaria.join(', ')}. `;
+      if (avaliacaoPescoco.length) corpo += `${avaliacaoPescoco.join(' ')} `;
+      if (sinalBrudzinski) corpo += `${sinalBrudzinski} `;
       corpo += '\n\n';
 
       // Cardiovascular
