@@ -1172,15 +1172,15 @@
             <label>Simetria</label>
             <div class="radio-group">
               <label><input type="radio" name="simetria-mama" value="simétricas"> Simétricas</label>
-              <label><input type="radio" name="simetria-mama" value="com presença de abaulamentos"> Abauladas</label>
+              <label><input type="radio" name="simetria-mama" value="abauladas"> Abauladas</label>
               <label><input type="radio" name="simetria-mama" value="retraídas"> Retraídas</label>
             </div>
           </div>
           <div class="field">
             <label>Tonicidade</label>
             <div class="radio-group">
-              <label><input type="radio" name="tonicidade-mama" value="flácidas"> Flácidas</label>
-              <label><input type="radio" name="tonicidade-mama" value="rígidas"> Rígidas</label>
+              <label><input type="radio" name="tonicidade-mama" value="apresentando flacidez"> Flácidas</label>
+              <label><input type="radio" name="tonicidade-mama" value="apresentando rigidez"> Rígidas</label>
             </div>
           </div>
           <div class="field">
@@ -1495,7 +1495,7 @@
               <option value="">Selecione o tipo de suporte</option>
               <option value="baixo fluxo do tipo cateter nasal">Cateter Nasal</option>
               <option value="baixo fluxo do tipo máscara simples">Máscara Simples</option>
-              <option value="baixo fluxo do tipo macronebulizacao">Macronebulização</option>
+              <option value="baixo fluxo do tipo macronebulização">Macronebulização</option>
               <option value="alto fluxo do tipo máscara de venturi">Máscara de Venturi</option>
               <option value="alto fluxo do tipo máscara não reinalante">Máscara Não Reinalante</option>
               <option value="alto fluxo do tipo máscara tenda">Máscara Tenda</option>
@@ -1509,7 +1509,9 @@
             <div class="check-group" style="margin-top: 5px;">
               <label><input type="checkbox" name="equipamento-vm" value="sistema de aspiração fechado"> TrakCare</label>
               <label><input type="checkbox" name="equipamento-vm" value="filtro bacteriológico"> Filtro Bacteriológico</label>
+              <label><input type="checkbox" name="equipamento-vm" value="filtro HEPA"> Filtro HEPA</label>
               <label><input type="checkbox" name="equipamento-vm" value="aerocâmara"> Aerocâmara</label>
+              <label><input type="checkbox" name="equipamento-vm" value="sistema de umidificação ativa"> Umidificação Ativa</label>
             </div>
           </div>
           <div class="field field-vm">
@@ -1547,7 +1549,7 @@
             <label>Murmúrios Vesiculares</label>
             <div class="radio-group" id="murmurios-vesiculares">
               <label><input type="radio" name="mv" value="universalmente audíveis"> Universalmente audíveis</label>
-              <label><input type="radio" name="mv" value=""> Alterados</label>
+              <label><input type="radio" name="mv" value="alterado"> Alterados</label>
             </div>
           </div>
           <div class="field">
@@ -1577,20 +1579,18 @@
             <label>Ruídos Adventícios (Pulmão Direito)</label>
             <select id="options-ruidos-d">
               <option value=""> Selecionar</option>
-             <option value="sem ruídos adventícios"> Sem ruídos</option>
-             <option value="roncos"> Roncos</option>
-             <option value="crepitações"> Crepitações</option>
-             <option value="sibilos"> Sibilos</option>
+              <option value="roncos"> Roncos</option>
+              <option value="crepitações"> Crepitações</option>
+              <option value="sibilos"> Sibilos</option>
             </select>
           </div>
           <div class="field field-ruidos">
             <label>Ruídos Adventícios (Pulmão Esquerdo)</label>
             <select id="options-ruidos-e">
               <option value=""> Selecionar</option>
-             <option value="sem ruídos adventícios"> Sem ruídos</option>
-             <option value="roncos"> Roncos</option>
-             <option value="crepitações"> Crepitações</option>
-             <option value="sibilos"> Sibilos</option>
+              <option value="roncos"> Roncos</option>
+              <option value="crepitações"> Crepitações</option>
+              <option value="sibilos"> Sibilos</option>
             </select>
           </div>
         </div>
@@ -1632,6 +1632,14 @@
              <option value="purulento"> Purulento</option>
              <option value="mucopurulento"> Mucopurulento</option>
              <option value="sanguinolento"> Sanguinolento</option>
+            </select>
+          </div>
+          <div class="field field-secrecao-asp">
+            <label>Origem da Secreção</label>
+            <select id="options-secrecao-orig">
+             <option value=""> Selecionar</option>
+             <option value="oral"> Oral</option>
+             <option value="traqueal"> Traqueal</option>
             </select>
           </div>
         </div>
@@ -5024,7 +5032,7 @@
 
   document.getElementById('murmurios-vesiculares').addEventListener('change', function(e) {
     const murmurios = e.target.value;
-    const exibe = murmurios === '';
+    const exibe = murmurios === 'alterado';
     const fieldMurmurios = document.querySelectorAll('.field-murmurios');
     fieldMurmurios.forEach(element => {
       element.style.display = exibe ? 'block' : 'none';
@@ -5556,6 +5564,16 @@
     const alteracoesArcadaDentaria = getChecks('alt-arc-dent');
     const avaliacaoPescoco = getChecks('pescoco');
     const sinalBrudzinski = getRadio('pescoco-brudzinski');
+    
+    // Tórax
+    const torax = getRadio('torax');
+    const linfonodos = getRadio('linfonodos-ax');
+    const mastectomia = getRadio('mastectomia');
+    const mamaSimetria = getRadio('simetria-mama');
+    const mamaTonicidade = getRadio('tonicidade-mama');
+    const mamaPele = getRadio('alt-pele-mama');
+    const mamilo = getRadio('mamilo');
+    const mama = getChecks('alt-mama');
 
     // Cardiovascular
     const bulhas = getRadio('bulhas');
@@ -5564,11 +5582,29 @@
 
     // Pulmonar
     const ritmoResp = getRadio('ritmo-resp');
+    const suporteResp = getRadio('resp-sup');
+    const fluxoO2 = getVal('o2-litros');
+    const tipoSuporteO2 = getVal('options-suporte-o2');
+    const equipamentosVM = getChecks('equipamento-vm');
+    const modoVM = getVal('options-vm');
+    const fio2 = getVal('fio2');
+    const peep = getVal('peep');
+    const frequenciaVM = getVal('frequencia-respiratoria-vm');
+    const volumeCorrente = getVal('volume-corrente');
     const mv = getRadio('mv');
-    const ruidos = getChecks('ruidos-adv');
-    const secAsp = getRadio('secrecao-asp');
-    const secQtd = getRadio('secrecao-qtd');
-    const secAsp2 = getRadio('secrecao-asp2');
+    const mvPulmaoDireito = getVal('options-auscuta-pulmonar-d');
+    const mvPulmaoEsquerdo = getVal('options-auscuta-pulmonar-e');
+    const ruidosAusculta = getRadio('ra');
+    const ruidosPulmaoDireito = getVal('options-ruidos-d');
+    const ruidosPulmaoEsquerdo = getVal('options-ruidos-e');
+    const secAspRadio = document.querySelector('input[name="secrecao-asp"]:checked');
+    const secAsp = secAspRadio?.value || '';
+    const secAspSelecionada = Boolean(secAspRadio);
+    const camposSecrecao = [...document.querySelectorAll('.field-secrecao-asp select')];
+    const secViscosidade = camposSecrecao[0]?.value || '';
+    const secQtd = camposSecrecao[1]?.value || '';
+    const secAspecto = camposSecrecao[2]?.value || '';
+    const secOrigem = camposSecrecao[3]?.value || '';
 
     // Abdome
     const abdForma = getRadio('abdome-forma');
@@ -5768,6 +5804,24 @@
       if (avaliacaoPescoco.length) corpo += `${avaliacaoPescoco.join(' ')} `;
       if (sinalBrudzinski) corpo += `${sinalBrudzinski} `;
       corpo += '\n\n';
+      
+      // Tórax
+      corpo += 'AVALIAÇÃO TORÁCICA:\n';
+      if (torax) corpo += `Apresentando tórax ${torax}`;
+      if (linfonodos) corpo += `, com presença de linfonodos palpáveis ${linfonodos}.`;
+      if (torax && !linfonodos) corpo += '.'
+      if (mastectomia) corpo += ` Com mastectomia ${mastectomia}`
+      if (mamaSimetria || mamaTonicidade || mamaPele) {
+        corpo += 'Mamas'
+        if (mamaSimetria) corpo += ` ${mamaSimetria}`;
+        if (mamaTonicidade) corpo += ` ${mamaTonicidade}`;
+        if (mamaPele) corpo += ` com ${mamaPele} de alterações na pele`;
+        if (mamilo) corpo += `, mamilos ${mamilo}`;
+        if (mama.length > 0) corpo += ` e com ${mama.join(', ')}.`;
+      }
+      else if (mamilo && mama.length > 0) corpo += `Mamilos ${mamilo} com ${mama.join(', ')}.`;
+      else if (mama.length > 0) corpo += `Mamas com ${mama.join(', ')}.`
+      corpo += '\n\n';
 
       // Cardiovascular
       corpo += 'AVALIAÇÃO CARDIOVASCULAR:\n';
@@ -5781,16 +5835,68 @@
       // Pulmonar
       corpo += 'AVALIAÇÃO PULMONAR:\n';
       if (classFR && fr) corpo += `${classFR} (${fr} irpm)`;
-      if (ritmoResp) corpo += `, ritmo respiratório ${ritmoResp}`;
-      if (spo2) corpo += `, saturando a ${spo2}%`;
-      if (mv) corpo += `. Murmúrios vesiculares ${mv}`;
-      if (ruidos.length > 0) corpo += `, ${ruidos.join(', ')}`;
-      if (secAsp && secAsp !== 'Ausência de secreção à aspiração') {
-        corpo += `. Presença de secreção ${secAsp}${secQtd ? ' em ' + secQtd + ' quantidade' : ''}${secAsp2 ? ', de aspecto ' + secAsp2 : ''}`;
-      } else if (secAsp) {
-        corpo += `. ${secAsp}`;
+      if (ritmoResp && classFR && fr) corpo += `, ritmo respiratório ${ritmoResp}`;
+      else if (ritmoResp && !classFR && !fr) corpo += `Ritmo respiratório ${ritmoResp}`;
+      if (spo2 && ritmoResp && classFR && fr) corpo += `, saturando a ${spo2}%`;
+      else if (spo2 && !ritmoResp && !classFR && !fr) corpo += `Saturando a ${spo2}%`;
+      if (spo2 || ritmoResp || classFR || fr) corpo += '. '
+      if (suporteResp) {
+        corpo += `Ventilando em ${suporteResp}`;
+        if (suporteResp === 'suporte de O₂') {
+          if (tipoSuporteO2) corpo += ` por ${tipoSuporteO2}`;
+          if (fluxoO2) corpo += ` a ${fluxoO2} L/min`;
+          corpo += '.'
+        } else if (suporteResp === 'ventilação mecânica') {
+          if (equipamentosVM.length) corpo += `, acoplado ao ${equipamentosVM.join(' + ')}`
+          if (modoVM || fio2 || peep || frequenciaVM || volumeCorrente) corpo += ', programado'
+          const parametrosVM = [
+            modoVM && `em modo ${modoVM}`,
+            fio2 && `com FiO₂ de ${fio2}%`,
+            peep && `com PEEP ${peep} cmH₂O`,
+            frequenciaVM && `com frequência respiratória de ${frequenciaVM} irpm`,
+            volumeCorrente && `com volume corrente de ${volumeCorrente} L/min`,
+          ].filter(Boolean);
+          if (parametrosVM.length) corpo += ` ${parametrosVM.join(', ')}`;
+          corpo += '. '
+        }
       }
-      corpo += '.\n\n';
+      if (mv === 'universalmente audíveis') {
+        corpo += `Murmúrios vesiculares ${mv}`;
+      }
+      else if (mv === 'alterado') {
+        const avaliacaoMV = [
+          mvPulmaoDireito && `${mvPulmaoDireito} à direita`,
+          mvPulmaoEsquerdo && `${mvPulmaoEsquerdo} à esquerda`
+        ].filter(Boolean);
+        if (avaliacaoMV.length) corpo += `Murmúrios vesiculares ${avaliacaoMV.join(' e ')}`;
+        if (!ruidosAusculta) corpo += '. ';
+      }
+      if (ruidosAusculta === 'sem ruídos adventícios' && !mv) {
+        corpo += 'Sem ruídos adventícios. ';
+      }
+      else if (ruidosAusculta === 'sem ruídos adventícios' && mv) {
+        corpo += ', sem ruídos adventícios. ';
+      }
+      else if (ruidosAusculta !== 'sem ruídos adventícios' && (mvPulmaoDireito || mvPulmaoEsquerdo) || mv === 'universalmente audíveis') {
+        const avaliacaoRuidos = [
+          ruidosPulmaoDireito && ruidosPulmaoDireito !== 'sem ruídos adventícios' && `${ruidosPulmaoDireito} à direita`,
+          ruidosPulmaoEsquerdo && ruidosPulmaoEsquerdo !== 'sem ruídos adventícios' && `${ruidosPulmaoEsquerdo} à esquerda`
+        ].filter(Boolean);
+        if (avaliacaoRuidos.length) corpo += `, com ${avaliacaoRuidos.join(' e ')}`;
+        corpo += '. '
+      }
+      if (secAspSelecionada && secAsp === '') {
+        const caracteristicasSecrecao = [
+          secViscosidade && `${secViscosidade}`,
+          secQtd && `em ${secQtd} quantidade`,
+          secAspecto && `de aspecto ${secAspecto}`,
+          secOrigem && `em aspiração ${secOrigem}`,
+        ].filter(Boolean);
+        corpo += `Presença de secreção${caracteristicasSecrecao.length ? ` ${caracteristicasSecrecao.join(', ')}.` : '.'}`;
+      } else if (secAspSelecionada) {
+        corpo += `${secAsp}`;
+      }
+      corpo += '\n\n';
 
       // Abdome
       corpo += 'ABDOME:\n';
