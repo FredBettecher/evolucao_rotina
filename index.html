@@ -1680,11 +1680,11 @@
           <div class="field">
             <label>Dor a Palpação</label>
             <div class="radio-group">
-              <label><input type="radio" name="palpacao" value="Indolor"> Indolor</label>
-              <label><input type="radio" name="palpacao" value="Faces de dor superficial"> Dor superficial</label>
-              <label><input type="radio" name="palpacao" value="Faces de dor profunda"> Dor profunda</label>
-              <label><input type="radio" name="palpacao" value="Relato de dor superficial"> Relato dor superficial</label>
-              <label><input type="radio" name="palpacao" value="Relato de dor profunda"> Relato dor profunda</label>
+              <label><input type="radio" name="palpacao" value="indolor à palpação"> Indolor</label>
+              <label><input type="radio" name="palpacao" value="apresentando faces de dor à palpação superficial"> Dor superficial</label>
+              <label><input type="radio" name="palpacao" value="apresentando faces de dor à palpação profunda"> Dor profunda</label>
+              <label><input type="radio" name="palpacao" value="apresentando relato de dor à palpação superficial"> Relato dor superficial</label>
+              <label><input type="radio" name="palpacao" value="apresentando relato de dor à palpação profunda"> Relato dor profunda</label>
             </div>
           </div>
           <div class="field">
@@ -1733,8 +1733,8 @@
           <select id="tipo-dieta">
             <option value="">Selecionar</option>
             <option value="via oral">Via oral</option>
-            <option value="SNE">Via SNE</option>
-            <option value="NPT">Via NPT (CVC)</option>
+            <option value="via SNE">Via SNE</option>
+            <option value="por NPT">Via NPT (CVC)</option>
             <option value="zero">Zero</option>
             <option value="de prova, em acompanhamento com a nutrição">Dieta de prova</option>
           </select>
@@ -1751,10 +1751,10 @@
           <div class="field">
             <label>Aceitação da Dieta</label>
             <div class="radio-group">
-              <label><input type="radio" name="aceitacao" value="boa"> Boa</label>
-              <label><input type="radio" name="aceitacao" value="parcial"> Parcial</label>
-              <label><input type="radio" name="aceitacao" value="insuficiente"> Insuficiente</label>
-              <label><input type="radio" name="aceitacao" value="apetência"> Apetência</label>
+              <label><input type="radio" name="aceitacao" value="com boa aceitação"> Boa</label>
+              <label><input type="radio" name="aceitacao" value="com aceitação parcial"> Parcial</label>
+              <label><input type="radio" name="aceitacao" value="com aceitação insuficiente"> Insuficiente</label>
+              <label><input type="radio" name="aceitacao" value="com apetência"> Apetência</label>
             </div>
           </div>
           <div class="field">
@@ -1807,7 +1807,7 @@
         </div>
         <div class="field dieta-sne-npt">
             <label>Vazão (ml/h)</label>
-            <input type="number" min="0" max="200" step="0.1" style="width: 50%;">
+            <input type="number" min="0" max="200" step="0.1" style="width: 50%;" id="dieta-sne-npt">
         </div>
       </div>
       <div class="device-block pc-feminino">
@@ -1825,7 +1825,7 @@
             </div>
             <div class="field" style="width: 33%;">
               <label>Altura Uterina (cm)</label>
-              <input type="number" min="0" max="50" step="0.1">
+              <input type="number" min="0" max="50" step="0.1" id="altura-uterina">
             </div>
           </div>
         </div>
@@ -1860,7 +1860,7 @@
             </div>
             <div class="field">
               <label>Batimento Fetal (bpm)</label>
-              <input type="number" min="0" max="300">
+              <input type="number" min="0" max="300" id="batimento-fetal">
             </div>
             <div class="field">
               <label>Rítmo Cardíaco</label>
@@ -1889,7 +1889,7 @@
           <div class="grid-2">
             <div class="field">
               <label>Involução Uterina (cm)</label>
-              <input type="number" min="0" max="50" step="0.1" style="width: 33%;">
+              <input type="number" min="0" max="50" step="0.1" style="width: 33%;" id="inv-uterina">
             </div>
             <div class="field">
               <label>Cólicas</label>
@@ -1903,10 +1903,10 @@
             <div class="field">
               <label>Lóquios</label>
               <div class="radio-group">
-                <label><input type="radio" name="colicas" value="ausentes"> Ausente</label>
-                <label><input type="radio" name="colicas" value="em pequena quantide"> Pequena</label>
-                <label><input type="radio" name="colicas" value="em média quantide"> Média</label>
-                <label><input type="radio" name="colicas" value="em grande quantide"> Grande</label>
+                <label><input type="radio" name="loquios" value="ausentes"> Ausente</label>
+                <label><input type="radio" name="loquios" value="em pequena quantide"> Pequena</label>
+                <label><input type="radio" name="loquios" value="em média quantide"> Média</label>
+                <label><input type="radio" name="loquios" value="em grande quantide"> Grande</label>
               </div>
             </div>
           </div>
@@ -4513,7 +4513,7 @@
   function atualizarMapasAbdominais() {
     const massasPresente = document.querySelector('input[name="massas"]:checked')?.value === 'presença de massas palpáveis';
     const palpacaoDolorosa = document.querySelector('input[name="palpacao"]:checked')?.value &&
-      document.querySelector('input[name="palpacao"]:checked').value !== 'Indolor';
+      document.querySelector('input[name="palpacao"]:checked').value !== 'indolor à palpação';
     document.getElementById('mapa-massas-field').style.display = massasPresente ? 'block' : 'none';
     document.getElementById('mapa-palpacao-field').style.display = palpacaoDolorosa ? 'block' : 'none';
   }
@@ -5066,7 +5066,7 @@
 
     tipoDieta === 'via oral' ? dietaOral.style.display = 'grid' : dietaOral.style.display = 'none';
     tipoDieta === 'zero' ? dietaZero.style.display = 'grid' : dietaZero.style.display = 'none';
-    (tipoDieta === 'SNE' || tipoDieta === 'NPT') ? dietaSne.style.display = 'grid' : dietaSne.style.display = 'none';
+    (tipoDieta === 'via SNE' || tipoDieta === 'por NPT') ? dietaSne.style.display = 'grid' : dietaSne.style.display = 'none';
   });
 
   document.querySelector('.dieta-zero').addEventListener('change', function(e) {
@@ -5493,10 +5493,23 @@
     const el = document.querySelector(`input[name="${name}"]:checked`);
     return el ? el.value : '';
   }
+  
   function getChecks(name) {
     return [...document.querySelectorAll(`input[name="${name}"]:checked`)].map(e => e.value);
   }
+  
   function getVal(id) { return document.getElementById(id)?.value || ''; }
+  
+  function getData(id) {
+    const campo = document.getElementById(id);
+    if (!campo?.value) return '';
+    if (campo.type === 'time') return campo.value.slice(0, 5);
+    const data = new Date(campo.value.includes('T') ? campo.value : campo.value + 'T00:00:00');
+    if (Number.isNaN(data.getTime())) return '';
+    return campo.type === 'datetime-local'
+      ? data.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+      : data.toLocaleDateString('pt-BR');
+  }
 
   // ── Gerar Texto de Evolução ───────────────────────────────────────────────────
   function gerarEvolucao() {
@@ -5615,12 +5628,33 @@
     const palpacaoLocal = getVal('palpacao-local');
     const rha = getRadio('rha');
     const tipoDieta = getVal('tipo-dieta');
+    const tipoDietaOral = getRadio('tipo-dieta-oral');
     const aceitacao = getRadio('aceitacao');
     const auxAlim = getRadio('aux-alim');
+    const vazaoDieta = getVal('dieta-sne-npt');
+    const tipoDietaZero = getRadio('tipo-dieta-zero');
+    const motivoDietaZero = getVal('tipo-dieta-zero');
+    const retornoDietaZero = getRadio('retorno-dieta-zero');
+    const inicioPreDietaZero = getData('inicio-dieta-pre');
+    const inicioPosDietaZero = getVal('inicio-dieta-pos');
+    const movFetal = getRadio('movimento-fetal');
+    const altUterina = getVal('altura-uterina');
+    const sitFetal = getRadio('situacao-fetal');
+    const apreFetal = getRadio('apresentacao-fetal');
+    const dorsoFetal = getRadio('dorso-fetal');
+    const batimentoFetal = getVal('batimento-fetal');
+    const ritmoCardFetal = getRadio('ritmo-cardiaco-fetal');
+    const auscutaFetal = getRadio('auscuta-fetal');
+    const invUterina = getVal('inv-uterina');
+    const colicas = getRadio('colicas');
+    const loquios = getRadio('loquios');
 
     // Genitália / Urina
     const genInteg = getRadio('genitalia');
     const secGen = getRadio('secrecao-gen');
+    const secGenCor = getRadio('sec-gen-cor');
+    const secGenQuantidade = getRadio('sec-gen-qnt');
+    const secGenOdor = getRadio('sec-gen-odor');
     const urinaCor = getRadio('urina-cor');
     const elimVia = getVal('elim-urin-via');
     const volUrina = getVal('vol-urina');
@@ -5900,31 +5934,72 @@
 
       // Abdome
       corpo += 'ABDOME:\n';
-      if (abdForma || abdTensao) corpo += `Abdome ${[abdForma, abdTensao].filter(Boolean).join(', ')}`;
-      if (palpacao) corpo += `, ${palpacao} à palpação`;
-      if (palpacaoLocal && palpacao !== 'Indolor') corpo += ` em ${palpacaoLocal}`;
-      if (massas) corpo += `, ${massas}`;
+      if (abdForma || abdTensao || palpacao || rha) corpo += 'Abdome ';
+      if (abdForma || abdTensao) corpo += `${[abdForma, abdTensao].filter(Boolean).join(', ')}`;
+      if (abdForma || abdTensao && rha) corpo += ', ';
+      if (rha) corpo += `com ruídos hidroaéreos ${rha}`;
+      if (abdForma || abdTensao || rha && palpacao) corpo += `, `;
+      if (palpacao) corpo += `${palpacao}`;
+      if (palpacaoLocal && palpacao !== 'indolor à palpação') corpo += ` em ${palpacaoLocal}`;
+      if (palpacao || rha || abdForma || abdTensao) corpo += ', ';
+      if (!palpacao && !abdForma && !abdTensao && !rha && massas) corpo += `Avaliação abdominal com ${massas}`;
+      else if (massas) corpo += `${massas}`;
       if (massasLocal && massas === 'presença de massas palpáveis') corpo += ` em ${massasLocal}`;
-      if (rha) corpo += `, com ruídos hidroaéreos ${rha}`;
-      if (tipoDieta) {
-        const dietaTexto = {
-          'via-oral-solida':'via oral, consistência sólida',
-          'via-oral-pastosa':'via oral, consistência pastosa',
-          'via-oral-liquida':'via oral, consistência líquida',
-          'sne':'via SNE','npt':'via NPT em via exclusiva no CVC',
-          'zero-preop':'em zero (pré-operatório)','zero-posop':'em zero (pós-operatório)',
-          'zero-outros':'em zero (outros motivos)','prova':'dieta de prova'
-        }[tipoDieta] || tipoDieta;
-        corpo += `. Dieta ${dietaTexto}`;
-        if (aceitacao) corpo += `, aceitação ${aceitacao}`;
-        if (auxAlim) corpo += `, ${auxAlim} de auxílio para alimentação`;
+      if (palpacao || abdForma || abdTensao || rha || massas) corpo += '. '
+      if (tipoDieta) corpo += 'Dieta'
+      if (tipoDieta === 'via oral') {
+        corpo += ` ${tipoDieta}`;
+        if (tipoDietaOral) corpo += ` de consistência ${tipoDietaOral}`
+        if (aceitacao) corpo += `, ${aceitacao}`;
+        if (auxAlim) corpo += `, ${auxAlim} necessecidade de auxílio para alimentação`;
       }
-      corpo += '.\n\n';
+      else if (tipoDieta === 'via SNE') {
+        corpo += ` ${tipoDieta}`;
+        if (vazaoDieta) corpo += ` com vazão de ${vazaoDieta} ml/h`;
+      }
+      else if (tipoDieta === 'por NPT') {
+        corpo += ` ${tipoDieta} em via exclusiva no acesso central`;
+        if (vazaoDieta) corpo += `, fluindo à ${vazaoDieta} ml/h`;
+      }
+      else if (tipoDieta === 'zero') {
+        corpo += ` ${tipoDieta}`;
+        if (tipoDietaZero === 'zero') corpo += ` em decorrência de ${motivoDietaZero}`;
+        if (tipoDietaZero === 'pré-operatória') corpo += ` desde às ${inicioPreDietaZero.split(", ")[1]} do dia ${inicioPreDietaZero.split(", ")[0]}, em decorrência de procedimento cirúrgico previsto`;
+        if (tipoDietaZero === 'pós-operatória') corpo += ` em decorrência de procedimento cirúgico realizado`;
+        if (tipoDietaZero === 'pós-operatória' && retornoDietaZero) corpo += `, ${retornoDietaZero} programação de liberação de dieta para hoje`;
+        if (tipoDietaZero === 'pós-operatória' && inicioPosDietaZero) corpo += ` às ${inicioPosDietaZero}`;
+      }
+      else if (tipoDieta === 'de prova, em acompanhamento com a nutrição') corpo += ` ${tipoDieta}`
+      if (tipoDieta) corpo += '. ';
+      if (sexo === 'Feminino') {
+        if (movFetal && altUterina) corpo += `Altura uterina com ${altUterina} cm, movimento fetal ${movFetal}.`;
+        if (sitFetal || apreFetal || dorsoFetal) corpo += ` Realizado manobra de Leopold`;
+        if (sitFetal) corpo += ` com situação ${sitFetal}`;
+        if (apreFetal) corpo += ` de apresentação ${apreFetal}`;
+        if (dorsoFetal) corpo += ` com dorso voltado a ${dorsoFetal}`;
+        if (sitFetal || apreFetal || dorsoFetal) corpo += '.';
+        if (batimentoFetal && ritmoCardFetal && auscutaFetal) corpo += ` Apresentando batimento cardíaco fetal de ${batimentoFetal} bpm de rítimo ${ritmoCardFetal}, sendo auscultado no ${auscutaFetal}.`;
+        if (invUterina || colicas || loquios) corpo += ' Puérpera apresentando';
+        if (invUterina) corpo += ` involução uterina medindo ${invUterina} cm`;
+        if (colicas) corpo += ` cólicas ${colicas}`;
+        if (loquios) corpo += ` lóquios ${loquios}`;
+        if (invUterina || colicas || loquios) corpo += '.'
+      }
+      corpo += '\n\n';
 
       // Genitálias / Eliminações
       corpo += 'GENITÁLIAS E ELIMINAÇÕES:\n';
       if (genInteg) corpo += `Genitálias ${genInteg}. `;
-      if (secGen === 'Presença') corpo += 'Presença de secreção genital. ';
+      if (secGen === 'Presença') {
+        const caracteristicas = [
+          secGenCor && `coloração ${secGenCor}`,
+          secGenQuantidade && `quantidade ${secGenQuantidade}`,
+          secGenOdor && `odor ${secGenOdor}`
+        ].filter(Boolean);
+        corpo += `Presença de secreção genital${caracteristicas.length ? `, com ${caracteristicas.join(', ')}` : ''}. `;
+      } else if (secGen === 'Ausência') {
+        corpo += 'Ausência de secreção genital. ';
+      }
       if (elimVia || urinaCor) {
         corpo += `Eliminações vesicais`;
         if (elimVia) corpo += ` por ${elimVia}`;
