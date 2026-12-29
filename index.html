@@ -1955,7 +1955,7 @@
             <label>Quantidade da Secreção</label>
             <div class="radio-group">
               <label><input type="radio" name="sec-gen-qnt" value="pouca"> Pouca</label>
-              <label><input type="radio" name="sec-gen-qnt" value="moderada"> Moderada</label>
+              <label><input type="radio" name="sec-gen-qnt" value="média"> Moderada</label>
               <label><input type="radio" name="sec-gen-qnt" value="grande"> Grande</label>
             </div>
           </div>
@@ -2011,15 +2011,15 @@
           <div class="field elim-urin-cvd">
             <label>Número de Lúmen</label>
             <div class="radio-group">
-              <label><input type="radio" name="elim-urin-lum" value="duplo"> Duplo</label>
-              <label><input type="radio" name="elim-urin-lum" value="triplo"> Triplo</label>
+              <label><input type="radio" name="elim-urin-lum" value="duplo lúmen"> Duplo</label>
+              <label><input type="radio" name="elim-urin-lum" value="triplo lúmen"> Triplo</label>
             </div>
           </div>
           <div class="field elim-urin-cvd">
             <label>Grumos</label>
             <div class="radio-group">
-              <label><input type="radio" name="elim-urin-gum" value="com"> Presente</label>
-              <label><input type="radio" name="elim-urin-gum" value="sem"> Ausente</label>
+              <label><input type="radio" name="elim-urin-gum" value="presentes"> Presente</label>
+              <label><input type="radio" name="elim-urin-gum" value="ausentes"> Ausente</label>
             </div>
           </div>
         </div>
@@ -2047,10 +2047,14 @@
                 <label><input type="checkbox" name="elim-adc-irr" value="Paciente em irrigação vesical contínua com SF 0,9%"> Irrigação vesical contínua</label>
             </div>
             <div class="field">
-                <label><input type="checkbox" name="elim-adc-gio" value="Sinal de Giordano positivo, com suspeita de infecção urinária"> Sinal de Giordano positivo</label>
+                <label><input type="checkbox" name="elim-adc-per" value="Com perdas insensíveis resultantes da ventilação mecânica estipuladas em"> Perdas insensíveis da VM</label>
             </div>
-            <div class="field">
-                <label><input type="checkbox" name="elim-adc-per" value="Com perdas insensíveis resultantes da VM estipuladas em "> Perdas insensíveis</label>
+          </div>
+          <div class="field" style="margin-top: 16px;">
+            <label>Sinal de Giordano</label>
+            <div class="radio-group">
+              <label><input type="radio" name="sinal-gior" value="positivo, com"> Positivo</label>
+              <label><input type="radio" name="sinal-gior" value="negativo para"> Negativo</label>
             </div>
           </div>
         </div>
@@ -2060,15 +2064,18 @@
         <div class="grid-2">
           <div class="field">
             <label>Presença de Eliminação</label>
-            <div class="radio-group">
-              <label><input type="radio" name="elim-int" value="ausente"> Ausente</label>
+            <div class="radio-group presenca-elim">
               <label><input type="radio" name="elim-int" value="presente"> Presente</label>
+              <label><input type="radio" name="elim-int" value="ausente"> Ausente</label>
             </div>
           </div>
           <div class="field">
             <label>Data da Última Eliminação</label>
-            <input type="date" id="data-ult-elim" >
+            <input type="date" id="data-ult-elim" disabled>
           </div>
+        </div>
+        <div class="detalhes-elim-int" style="margin-top: 16px;">
+        <div class="grid-2">
           <div class="field">
             <label>Consistência</label>
             <div class="radio-group">
@@ -2109,8 +2116,8 @@
           <div class="field">
             <label>Teste de Catalase</label>
             <div class="radio-group">
-              <label><input type="radio" name="fezes-quant" value="Realizado teste de catalase com resultado positivo"> Positivo</label>
-              <label><input type="radio" name="fezes-quant" value="Realizado teste de catalase com resultado negativo"> Negativo</label>
+              <label><input type="radio" name="fezes-catalase" value="Realizado teste de catalase com resultado positivo, informado à equipe médica"> Positivo</label>
+              <label><input type="radio" name="fezes-catalase" value="Realizado teste de catalase com resultado negativo"> Negativo</label>
             </div>
           </div>
         </div>
@@ -2130,6 +2137,7 @@
         <div class="grid-2" style="margin-top:12px">
           <div class="field"><label>Descrição</label><div class="calc-field" id="bristol-descricao">Selecione o tipo de fezes</div></div>
           <div class="field"><label>Interpretação</label><div class="status-bar" id="bristol-interpretacao" aria-live="polite">—</div></div>
+        </div>
         </div>
       </div>
       <div class="card">
@@ -5095,6 +5103,29 @@
     selecao === 'recente' ? incisaoRecente.style.display = 'block' : incisaoRecente.style.display = 'none';
   });
 
+  document.querySelector('.presenca-elim').addEventListener('change', function(e) {
+    const selecao = e.target.value;
+    const dataUltimaElim = document.getElementById('data-ult-elim');
+    dataUltimaElim.disabled = selecao !== 'ausente';
+  });
+
+  // ── Genitálias e Eliminações ───────────────────────────────────────────────────────────
+  const presencaElim = document.querySelector('.presenca-elim');
+  const detalhesElim = document.querySelector('.detalhes-elim-int');
+  function atualizarEliminacaoIntestinal() {
+    const presente = getRadio('elim-int') === 'presente';
+    detalhesElim.hidden = !presente;
+    if (!presente) {
+      detalhesElim.querySelectorAll('input').forEach(input => {
+        if (input.type === 'radio' || input.type === 'checkbox') input.checked = false;
+        else input.value = '';
+      });
+      atualizarBristol();
+    }
+  }
+  presencaElim.addEventListener('change', atualizarEliminacaoIntestinal);
+  atualizarEliminacaoIntestinal();
+
   
   // ── Coberturas Primária e Secundária LPP ───────────────────────────────────
   document.getElementById("lpp-curativo-prim")?.addEventListener("change", function(e) {
@@ -5655,17 +5686,33 @@
     const secGenCor = getRadio('sec-gen-cor');
     const secGenQuantidade = getRadio('sec-gen-qnt');
     const secGenOdor = getRadio('sec-gen-odor');
-    const urinaCor = getRadio('urina-cor');
+    const urinaCor = getVal('elim-urin-col');
     const elimVia = getVal('elim-urin-via');
+    const volEstimado = getVal('elim-vol-est');
+    const aspectoUrina = getRadio('elim-urin-asp');
+    const lumen = getRadio('elim-urin-lum');
+    const grumos = getRadio('elim-urin-gum');
+    const sintomasUrinarios = getChecks('elim-sint-uri');
+    const irrigacaoVesi = getChecks('elim-adc-irr');
+    const perdasInsen = getChecks('elim-adc-per');
+    const calcPerdas = CalcPerdas()
+    const sinalGio = getRadio('sinal-gior');
     const volUrina = getVal('vol-urina');
+    const entradaBH = getVal('bh-entrada');
+    const saidaBH = getVal('bh-saida');
+    const hemodialise = getVal('vol-HD');
     const du = document.getElementById('du-calc').textContent.replace('—','');
     const bhResult = document.getElementById('bh-result').textContent.replace('—','');
 
     // Fezes
     const elimInt = getRadio('elim-int');
+    const dataUltElim = getData('data-ult-elim');
     const fezesConsist = getRadio('fezes-consist');
     const fezesCor = getRadio('fezes-cor');
     const fezesOdor = getRadio('fezes-odor');
+    const fezesQuant = getRadio('fezes-quant');
+    const catalase = getRadio('fezes-catalase');
+    const bristol = getRadio('bristol-tipo');
 
     // Pele
     const peleInteg = getRadio('pele-integ');
@@ -5992,28 +6039,50 @@
       if (genInteg) corpo += `Genitálias ${genInteg}. `;
       if (secGen === 'Presença') {
         const caracteristicas = [
-          secGenCor && `coloração ${secGenCor}`,
-          secGenQuantidade && `quantidade ${secGenQuantidade}`,
-          secGenOdor && `odor ${secGenOdor}`
+          secGenCor && `com coloração ${secGenCor}`,
+          secGenQuantidade && `em ${secGenQuantidade} quantidade`,
+          secGenOdor && `com odor ${secGenOdor}`
         ].filter(Boolean);
-        corpo += `Presença de secreção genital${caracteristicas.length ? `, com ${caracteristicas.join(', ')}` : ''}. `;
+        corpo += `Presença de secreção genital${caracteristicas.length ? `, ${caracteristicas.join(', ')}` : ''}. `;
       } else if (secGen === 'Ausência') {
         corpo += 'Ausência de secreção genital. ';
       }
-      if (elimVia || urinaCor) {
-        corpo += `Eliminações vesicais`;
-        if (elimVia) corpo += ` por ${elimVia}`;
-        if (urinaCor) corpo += ` de coloração ${urinaCor}`;
-        if (volUrina) corpo += `, volume de ${volUrina} mL`;
-        if (du && du !== '—') corpo += ` (DU: ${du})`;
-        corpo += '. ';
+      if (elimVia || urinaCor || aspectoUrina || volEstimado) {
+        const dadosUrina = [
+          elimVia && (elimVia === 'CVD' ? `por CVD ${lumen} acoplado ao coletor estéril` : 'via ' + elimVia.replace('espontanea', 'espontânea')),
+          urinaCor && 'coloração ' + urinaCor,
+          aspectoUrina && 'aspecto ' + aspectoUrina,
+          volEstimado && 'volume estimado de ' + volEstimado + ' mL',
+          grumos && 'com grumos ' + grumos
+        ].filter(Boolean);
+        corpo += 'Eliminação vesical ' + dadosUrina.join(', ') + '. ';
       }
-      if (bhResult && bhResult !== '—') corpo += `Balanço hídrico: ${bhResult}. `;
-      if (elimInt === 'presente') {
-        corpo += `Eliminações intestinais presentes, de consistência ${fezesConsist || '—'}, coloração ${fezesCor || '—'}, odor ${fezesOdor || '—'}.`;
-      } else if (elimInt === 'ausente') {
-        corpo += 'Eliminações intestinais ausentes.';
+      if (sintomasUrinarios.length) corpo += 'Relata ' + sintomasUrinarios.join(', ') + '. ';
+      if (irrigacaoVesi.length) corpo += `${irrigacaoVesi}. `;
+      if (sinalGio) corpo += `Sinal de Giordano ${sinalGio} suspeita de infecção urinária. `;
+      if (elimInt) corpo += 'Eliminações intestinais ' + (elimInt === 'presente' ? 'presentes' : 'ausentes');
+      const dadosFezes = [
+        fezesConsist && 'de consistência ' + fezesConsist.toLowerCase(),
+        fezesCor && 'coloração ' + fezesCor.toLowerCase(),
+        fezesOdor && 'com odor ' + fezesOdor,
+        fezesQuant && !fezesQuant.startsWith('Realizado') && 'quantidade ' + fezesQuant
+      ].filter(Boolean);
+      if (elimInt !== 'ausente') {
+        if (dadosFezes.length) corpo += ', com fezes ' + dadosFezes.join(', ') + '. ';
+        else if (!dadosFezes.length && elimInt) corpo += '. '
+        if (bristol) corpo += 'Escala de Bristol tipo ' + bristol + '. ';
       }
+      if (elimInt === 'ausente' && dataUltElim) corpo += ', com último registro em ' + dataUltElim + '. ';
+      if (elimInt === 'ausente' && !dataUltElim) corpo += ', sem registro da última eliminação.'
+      if (catalase) corpo += catalase + '. ';
+      const dadosBH = [
+        entradaBH && 'entrada de ' + entradaBH + ' mL/24h',
+        saidaBH && 'saída ' + saidaBH + ' mL/24h'
+      ].filter(Boolean);
+      if (dadosBH.length) corpo += `Balanço hídrico ${bhResult} nas últimas 24h, com ` + dadosBH.join(', ') + '. ';
+      if (volUrina && du) corpo += `Débito urinário calculado como ${du.split(' ')[4].toLocaleLowerCase()} nas últimas 24h, com eliminação de ${volUrina} ml, totalizando ${du.split(' –')[0]}. `;
+      if (hemodialise) corpo += `Realizada hemodiálise com UF de ${hemodialise} ml nas últimas 24h.`;
+      if (perdasInsen.length && suporteResp === 'ventilação mecânica' && peso) corpo += `${perdasInsen} ${calcPerdas} ml. `;
       corpo += '\n\n';
 
       // Pele
