@@ -2187,6 +2187,21 @@
         <div class="card-title">Inspeção da Pele</div>
         <div class="grid-2">
           <div class="field">
+            <label>Integridade da pele</label>
+            <div class="radio-group" id="rg-pele-integ">
+              <label><input type="radio" name="pele-integ" value="preservada"> Preservada</label>
+              <label><input type="radio" name="pele-integ" value="comprometida"> Comprometida</label>
+            </div>
+          </div>
+          <div class="field">
+            <label>Turgor Cutâneo</label>
+            <div class="radio-group">
+              <label><input type="radio" name="pele-turgor" value="preservado"> Preservado</label>
+              <label><input type="radio" name="pele-turgor" value="diminuído"> Diminuído</label>
+              <label><input type="radio" name="pele-turgor" value="alterado"> Alterado</label>
+            </div>
+          </div>
+          <div class="field">
             <label>Alterações Observadas</label>
             <p style="font-size:11px;color:var(--text-muted);">
                 É possível selecionar várias opções
@@ -2208,16 +2223,8 @@
                 É possível selecionar várias opções
             </p>
             <div class="check-group">
-              <label><input type="checkbox" name="pele-alt" value="equimose"> Equimose</label>
-              <label><input type="checkbox" name="pele-alt" value="scream tears"> Scream Tears</label>
-            </div>
-          </div>
-          <div class="field">
-            <label>Turgor Cutâneo</label>
-            <div class="radio-group">
-              <label><input type="radio" name="pele-turgor" value="preservado"> Preservado</label>
-              <label><input type="radio" name="pele-turgor" value="diminuído"> Diminuído</label>
-              <label><input type="radio" name="pele-turgor" value="alterado"> Alterado</label>
+              <label><input type="checkbox" name="pele-frag" value="equimose"> Equimose</label>
+              <label><input type="checkbox" name="pele-frag" value="skin tears"> Skin Tears</label>
             </div>
           </div>
         </div>
@@ -2507,15 +2514,19 @@
           <div class="field">
             <label>Grau da Queimadura</label>
             <div class="radio-group">
-              <label><input type="radio" name="queimadura-grau" value="1º grau, atigindo profundidade cutânea superficial"> Superficial</label>
-              <label><input type="radio" name="queimadura-grau" value="2º grau, atigindo profundidade cutânea parcial"> Parcial</label>
-              <label><input type="radio" name="queimadura-grau" value="3º grau, atigindo profundidade total"> Total</label>
-              <label><input type="radio" name="queimadura-grau" value="4º grau, atigindo profundidade cutânea total com danos a tecidos subjacentes"> Tecidos Subjacentes</label>
+              <label><input type="radio" name="queimadura-grau" value="1º grau, atingindo profundidade cutânea superficial"> Superficial</label>
+              <label><input type="radio" name="queimadura-grau" value="2º grau, atingindo profundidade cutânea parcial"> Parcial</label>
+              <label><input type="radio" name="queimadura-grau" value="3º grau, atingindo profundidade cutânea total"> Total</label>
+              <label><input type="radio" name="queimadura-grau" value="4º grau, atingindo profundidade cutânea total com danos a tecidos subjacentes"> Tecidos Subjacentes</label>
             </div>
           </div>
           <div class="field">
             <label for="queimadura-local">Localização selecionada no mapa</label>
             <input type="text" id="queimadura-local" placeholder="Clique em uma ou mais regiões do mapa" readonly>
+          </div>
+          <div class="field">
+            <label for="queimadura-porcentagem">Área afetada (%)</label>
+            <input type="number" id="queimadura-porcentagem" step="any" placeholder="Clique em uma ou mais regiões do mapa" readonly>
           </div>
           <div class="mapa-lpp-container">
             <iframe id="mapa-queimadura" class="mapa-lpp" src="corpo-selecionavel.html?embed=1" title="Mapa corporal para selecionar as regiões da queimadura" loading="lazy"></iframe>
@@ -4569,6 +4580,9 @@
     const campoLocal = document.getElementById('queimadura-local');
     if (!campoLocal) return;
     campoLocal.value = regioes.map(regiao => `${regiao.nome} (${regiao.vista})`).join(', ');
+    const valores = regioes.map(regiao => regiao.valor).filter(Number.isFinite);
+    const total = valores.reduce((soma, valor) => soma + valor, 0);
+    document.getElementById('queimadura-porcentagem').value = regioes.length ? Number(total.toFixed(2)) : '';
   });
 
   // Mapa de lesões gerais
@@ -5110,6 +5124,17 @@
   });
 
   // ── Genitálias e Eliminações ───────────────────────────────────────────────────────────
+  // ── Pele e Integridade Tegumentar ──────────────────────────────────
+  const grupoIntegridadePele = document.getElementById('rg-pele-integ');
+  function atualizarBlocosPele() {
+    const comprometida = getRadio('pele-integ') === 'comprometida';
+    document.querySelectorAll('#sec-pele .device-block').forEach(bloco => {
+      bloco.style.display = comprometida ? '' : 'none';
+    });
+  }
+  grupoIntegridadePele.addEventListener('change', atualizarBlocosPele);
+  atualizarBlocosPele();
+
   const presencaElim = document.querySelector('.presenca-elim');
   const detalhesElim = document.querySelector('.detalhes-elim-int');
   function atualizarEliminacaoIntestinal() {
@@ -5128,6 +5153,21 @@
 
   
   // ── Coberturas Primária e Secundária LPP ───────────────────────────────────
+  const pressaoNegativa = document.querySelector('input[name="lpp-curativo"]');
+  function atualizarCoberturasLPP() {
+    const seletores = document.querySelectorAll('select[id^="lpp-curativo-prim"], select[id^="lpp-curativo-sec"]');
+    seletores.forEach(seletor => {
+      if (pressaoNegativa.checked) seletor.value = '';
+      seletor.disabled = pressaoNegativa.checked;
+    });
+    if (pressaoNegativa.checked) {
+      document.getElementById('lpp-curativo-prim').dispatchEvent(new Event('change'));
+      document.getElementById('lpp-curativo-sec').dispatchEvent(new Event('change'));
+    }
+  }
+  pressaoNegativa.addEventListener('change', atualizarCoberturasLPP);
+  atualizarCoberturasLPP();
+
   document.getElementById("lpp-curativo-prim")?.addEventListener("change", function(e) {
     const val = e.target.value;
     const mapFields = {
@@ -5717,13 +5757,32 @@
     // Pele
     const peleInteg = getRadio('pele-integ');
     const peleAlt = getChecks('pele-alt');
+    const peleFrag = getChecks('pele-frag');
+    const peleTurgor = getRadio('pele-turgor');
     const lppTipo = getVal('lpp-tipo');
     const lppLocal = getVal('lpp-local');
+    const lppCaracteristicas = getChecks('pele-lpp');
+    const exsudato = getRadio('exsudato');
+    const exsudatoQtd = getRadio('exsudato-qnt');
+    const exsudatoOdor = getRadio('exsudato-odor');
+    const coberturaPrim = getVal('lpp-curativo-prim');
+    const coberturaSec = getVal('lpp-curativo-sec');
+    const curativoPrim = coberturaPrim ? getVal('lpp-curativo-prim-' + coberturaPrim.toLowerCase()) : '';
+    const curativoSec = coberturaSec ? getVal('lpp-curativo-sec-' + coberturaSec.toLowerCase()) : '';
+    const limpezaLPP = getChecks('lpp-limpeza');
+    const curativoPressao = getChecks('lpp-curativo');
     const lesoesGerais = getVal('lesoes-gerais');
     const lesoesGeraisLocal = getVal('lesoes-gerais-local');
     const queimaduraTipo = getRadio('queimadura-tipo');
     const queimaduraGrau = getRadio('queimadura-grau');
-    const queimaduraLocal = getVal('queimadura-local');
+    const queimaduraPorcent= getVal('queimadura-porcentagem');
+    const machucadoTipo = getRadio('machucado-tipo');
+    const machucadoQuant = getRadio('machucado-quant');
+    const machucadoCausa = getRadio('machucado-causa');
+    const machucadoLocal = getVal('machucado-local');
+    const cicatriz = getRadio('cicatriz-incisao');
+    const cicatrizCaracteristica = getVal('cicatriz-caracteristica');
+    const cicatrizPontos = getRadio('cicatriz-ponto');
 
     // Membros
     const edemaMMSS = getRadio('edema-mmss');
@@ -5922,7 +5981,7 @@
       else if (spo2 && !ritmoResp && !classFR && !fr) corpo += `Saturando a ${spo2}%`;
       if (spo2 || ritmoResp || classFR || fr) corpo += '. '
       if (suporteResp) {
-        corpo += `Ventilando em ${suporteResp}`;
+        corpo += `Ventilando em ${suporteResp === 'ar ambiente' ? suporteResp + '. ' : suporteResp}`;
         if (suporteResp === 'suporte de O₂') {
           if (tipoSuporteO2) corpo += ` por ${tipoSuporteO2}`;
           if (fluxoO2) corpo += ` a ${fluxoO2} L/min`;
@@ -6087,26 +6146,52 @@
 
       // Pele
       corpo += 'PELE:\n';
-      if (temp && classTemp) corpo += `${classTemp} (${temp}°C), `;
-      if (peleInteg) corpo += `integridade da pele ${peleInteg}`;
-      if (peleAlt.length > 0) corpo += ` (${peleAlt.join(', ')})`;
-      if (lppTipo && lppTipo !== '') {
-        const lppTexto = {
-          'lpp1':'LPP Estágio 1','lpp2':'LPP Estágio 2','lpp3':'LPP Estágio 3',
-          'lpp4':'LPP Estágio 4','lpp-ne':'LPP Não Estadiável',
-          'lpp-ltp':'Lesão Tissular Profunda','dermatite':'Dermatite','queimadura':'Queimadura'
-        }[lppTipo] || lppTipo;
-        corpo += `. ${lppTexto}${lppLocal ? ' em região ' + lppLocal : ''}`;
+      const achadosPele = [];
+      if (temp && classTemp) achadosPele.push(classTemp + ' (' + temp + '°C)');
+      if (peleInteg) achadosPele.push('Apresentando integridade da pele ' + peleInteg);
+      if (peleTurgor) achadosPele.push('Com turgor cutâneo ' + peleTurgor);
+      if (peleFrag.length) achadosPele.push('Observada fragilidade capilar, com presença de ' + peleFrag.join(' e '))
+      if (peleAlt.length) achadosPele.push('Apresentando ' + peleAlt.join(', '));
+      if (lppTipo) {
+        const detalhesLPP = [
+          lppLocal && 'localizado em ' + lppLocal.toLocaleLowerCase(),
+          lppCaracteristicas.length && 'com presença de ' + lppCaracteristicas.join(', '),
+          (exsudato && exsudatoQtd) && 'exsudato ' + exsudato + ' em ' + exsudatoQtd + ' quantidade',
+          exsudatoOdor && 'com odor ' + exsudatoOdor,
+        ].filter(Boolean);
+        achadosPele.push(lppTipo + (detalhesLPP.length ? ' ' + detalhesLPP.join(', ') : ''));
+        if (limpezaLPP.length) achadosPele.push(limpezaLPP);
+        const curativos = [
+          coberturaPrim && 'Realizada troca de curativo utilizando ' + (curativoPrim || coberturaPrim) + ' como cobertura primária',
+          coberturaSec && (coberturaPrim ? 'e ' : 'Realizada troca de curativo utilizando ') + (curativoSec || coberturaSec) + ' como cobertura secundária'
+        ].filter(Boolean);
+        if (curativos.length) achadosPele.push(curativos.join(' '));
+        if (curativoPressao.length) achadosPele.push(curativoPressao);
       }
-      if (lesoesGerais) {
-        corpo += `. ${lesoesGerais}${lesoesGeraisLocal ? ' em região ' + lesoesGeraisLocal : ''}`;
+      if (lesoesGerais) achadosPele.push('Presença de ' + lesoesGerais + (lesoesGeraisLocal ? ' em ' + lesoesGeraisLocal.toLocaleLowerCase() : ''));
+      if (queimaduraTipo || queimaduraGrau) {
+        achadosPele.push('Danos teciduais causados por queimadura' + (queimaduraTipo ? ' ' + queimaduraTipo : '') +
+          (queimaduraGrau ? ' com classificação de ' + queimaduraGrau : '') +
+          (queimaduraPorcent ? ' e uma superfície corporal queimada estimada em ' + queimaduraPorcent + '%' : ''));
       }
-      if (queimaduraTipo || queimaduraGrau || queimaduraLocal) {
-        corpo += `. Queimadura${queimaduraTipo ? ' ' + queimaduraTipo : ''}`;
-        if (queimaduraGrau) corpo += `, ${queimaduraGrau}`;
-        if (queimaduraLocal) corpo += `, localizada em ${queimaduraLocal}`;
+      if (machucadoTipo || machucadoQuant || machucadoCausa || machucadoLocal) {
+        const detalhes = [
+          machucadoTipo && 'tipo ' + machucadoTipo,
+          machucadoQuant && 'quantidade: ' + machucadoQuant.replace('mútiplas', 'múltiplas'),
+          machucadoCausa && 'causa: ' + machucadoCausa,
+          machucadoLocal && 'localização: ' + machucadoLocal
+        ].filter(Boolean);
+        achadosPele.push('Ferida (' + detalhes.join(', ') + ')');
       }
-      corpo += '.\n\n';
+      if (cicatriz) {
+        const detalhes = cicatriz === 'recente' ? [
+          cicatrizCaracteristica && 'característica: ' + cicatrizCaracteristica,
+          cicatrizPontos && 'pontos ' + cicatrizPontos
+        ].filter(Boolean) : [];
+        achadosPele.push('Incisão cirúrgica ' + cicatriz + (detalhes.length ? ' (' + detalhes.join(', ') + ')' : ''));
+      }
+      if (achadosPele.length) corpo += achadosPele.join('. ') + '.';
+      corpo += '\n\n';
 
       // Membros
       corpo += 'MMSS E MMII:\n';
